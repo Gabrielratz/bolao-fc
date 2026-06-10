@@ -1,0 +1,53 @@
+<link rel="stylesheet" href="/css/criarLiga.css">
+<title>Nova liga</title>
+<div class="create-league-container">
+
+    <div class="create-league-card">
+
+        <div class="header">
+            <h1>🏆 Criar Nova Liga</h1>
+            <p>Monte sua liga e convide seus amigos para competir durante a Copa.</p>
+        </div>
+
+        <form action="/liga" method="post">
+
+            <div class="form-group">
+                <label for="name">Nome da Liga</label>
+                <input
+                    type="text"
+                    name="name"
+                    id="name"
+                    placeholder="Ex: Amigos da Copa"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label for="description">Descrição</label>
+                <textarea
+                    name="description"
+                    id="description"
+                    rows="5"
+                    placeholder="Descreva sua liga..."
+                    required></textarea>
+            </div>
+             <label class="visibility-card">
+            <input
+                type="radio"
+                name="isPrivate"
+                value="true">
+
+            <div>
+                <h4>🔒 Privada</h4>
+                <p>Apenas usuários com o código da liga poderão entrar.</p>
+            </div>
+            </label>
+
+            <button type="submit" class="create-btn">
+                🚀 Criar Liga
+            </button>
+
+        </form>
+
+    </div>
+
+</div>

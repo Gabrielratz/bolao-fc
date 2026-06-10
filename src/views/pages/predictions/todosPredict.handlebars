@@ -1,0 +1,83 @@
+<link rel="stylesheet" href="/css/todosPredictions.css">
+<title>Todos palpites</title>
+<div class="page-header">
+    <h1>🎯 Todos Predictions</h1>
+</div>
+
+{{#each data}}
+
+<div class="prediction-card">
+
+    <div class="prediction-top">
+        <div>
+            <h3>{{user.name}}</h3>
+            <span class="team-name">{{user.nameTeam}}</span>
+        </div>
+
+        {{#if possibleError}}
+            <span class="error-badge">
+                ⚠ Possível erro
+            </span>
+        {{/if}}
+    </div>
+
+    <div class="match-section">
+
+        <div class="team">
+            <img src="{{match.homeTeam.flag}}" alt="{{match.homeTeam.name}}">
+            <p>{{match.homeTeam.name}}</p>
+        </div>
+
+        <div class="prediction-score">
+            <span>{{homeScorePrediction}}</span>
+            <strong>X</strong>
+            <span>{{awayScorePrediction}}</span>
+        </div>
+
+        <div class="team">
+            <img src="{{match.awayTeam.flag}}" alt="{{match.awayTeam.name}}">
+            <p>{{match.awayTeam.name}}</p>
+        </div>
+
+    </div>
+
+    <div class="info-grid">
+
+        <div>
+            <strong>Status</strong>
+            <p>{{match.status}}</p>
+        </div>
+
+        <div>
+            <strong>Data do jogo</strong>
+            <p>{{formatDate match.matchDate}}</p>
+        </div>
+
+        <div>
+            <strong>Última atualização</strong>
+            <p>{{formatDate updatedAt}}</p>
+        </div>
+
+        <div>
+            <strong>Pontos</strong>
+            <p>{{pointsEarned}}</p>
+        </div>
+
+    </div>
+
+    <div class="final-result">
+        <strong>Resultado Final</strong>
+        <h2>{{match.homeScore}} x {{match.awayScore}}</h2>
+    </div>
+
+    <form action="/prediction/{{id}}?_method=DELETE" method="POST">
+        <button class="delete-btn" type="submit">
+            Excluir Prediction
+        </button>
+    </form>
+
+</div>
+
+{{/each}}
+
+{{>pagination}}

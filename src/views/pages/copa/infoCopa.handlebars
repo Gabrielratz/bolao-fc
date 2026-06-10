@@ -1,0 +1,50 @@
+<link rel="stylesheet" href="/css/infoCopa.css">
+<title>Copas</title>
+<div class="matches-page">
+
+    <div class="page-header">
+        <h1>🏆 Copa do Mundo {{copa.year}}</h1>
+        <p>🌍 {{copa.hostCountry}}</p>
+    </div>
+
+    <div class="matches-container">
+
+        {{#each copa.matches}}
+
+        <div class="match-card">
+
+            <div class="stadium-info">
+                🏟️ {{stadium.name}}
+            </div>
+
+            <div class="match-content">
+
+                <div class="team">
+                    <div class="flag">
+                        <img src="{{homeTeam.flag}}" alt=""> 
+                    </div>
+                    <span>{{homeTeam.name}}</span>
+                </div>
+
+                <div class="score">
+                    <span>{{homeScore}}</span>
+                    <small>X</small>
+                    <span>{{awayScore}}</span>
+                </div>
+
+                <div class="team">
+                    <div class="flag">
+                        <img src="{{awayTeam.flag}}" alt=""> 
+                    </div>
+                    <span>{{awayTeam.name}}</span>
+                </div>
+
+            </div>
+
+        </div>
+
+        {{/each}}
+
+    </div>
+
+</div>

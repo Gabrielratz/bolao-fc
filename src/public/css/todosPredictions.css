@@ -1,0 +1,102 @@
+.page-header{
+    text-align:center;
+    margin:30px 0;
+}
+
+.page-header h1{
+    font-size:2.5rem;
+    margin-bottom:10px;
+}
+
+.prediction-card{
+    background:#fff;
+    border-radius:12px;
+    padding:20px;
+    margin:20px auto;
+    max-width:1000px;
+    box-shadow:0 2px 10px rgba(0,0,0,.1);
+}
+
+.prediction-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.team-name{
+    color:#666;
+}
+
+.error-badge{
+    background:#dc3545;
+    color:white;
+    padding:8px 14px;
+    border-radius:20px;
+    font-weight:bold;
+}
+
+.match-section{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:40px;
+    margin:25px 0;
+}
+
+.team{
+    text-align:center;
+    width:180px;
+}
+
+.team img{
+    width:70px;
+    height:50px;
+    object-fit:cover;
+}
+
+.prediction-score{
+    font-size:2rem;
+    font-weight:bold;
+    display:flex;
+    gap:15px;
+    align-items:center;
+}
+
+.info-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:15px;
+    margin:20px 0;
+}
+
+.info-grid div{
+    background:#f5f5f5;
+    padding:10px;
+    border-radius:8px;
+}
+
+.final-result{
+    text-align:center;
+    margin:20px 0;
+}
+
+.final-result h2{
+    font-size:2rem;
+    margin-top:10px;
+}
+
+.delete-btn{
+    width:100%;
+    border:none;
+    padding:12px;
+    background:#dc3545;
+    color:white;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.delete-btn:hover{
+    opacity:.9;
+}

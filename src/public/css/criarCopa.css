@@ -1,0 +1,111 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background:
+        linear-gradient(
+            rgba(0,0,0,0.6),
+            rgba(0,0,0,0.7)
+        ),
+        url("https://images.unsplash.com/photo-1574629810360-7efbbe195018?q=80&w=1920");
+    background-size: cover;
+    background-position: center;
+}
+
+.worldcup-container{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 30px;
+}
+
+.worldcup-card{
+    width: 100%;
+    max-width: 500px;
+    background: rgba(8, 23, 63, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+    border: 2px solid rgba(255, 215, 0, 0.3);
+}
+
+.worldcup-card h1{
+    text-align: center;
+    color: #FFD700;
+    margin-bottom: 30px;
+    font-size: 2rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.worldcup-card h1::before{
+    content: "🏆";
+    display: block;
+    font-size: 3rem;
+    margin-bottom: 10px;
+}
+
+.form-group{
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+.form-group label{
+    color: white;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.form-group input{
+    padding: 14px;
+    border-radius: 10px;
+    border: 2px solid transparent;
+    background: rgba(255,255,255,0.1);
+    color: white;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.form-group input:focus{
+    outline: none;
+    border-color: #FFD700;
+    box-shadow: 0 0 15px rgba(255,215,0,0.4);
+}
+
+.form-group input[type="date"]{
+    color-scheme: dark;
+}
+
+button{
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #FFD700, #f5b700);
+    color: #08173f;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+button:hover{
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(255,215,0,0.4);
+}
+
+button:active{
+    transform: scale(0.98);
+}

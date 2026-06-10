@@ -1,0 +1,54 @@
+<link rel="stylesheet" href="/css/users.css">
+<title>Users</title>
+<div class="users-container">
+
+    <div class="page-header">
+        <h1>👥 Gerenciar Usuários</h1>
+
+        <form action="/users" method="get" class="search-form">
+            <input
+                type="text"
+                name="name"
+                id="name"
+                placeholder="Pesquisar usuário..."
+               
+            >
+            <button type="submit">🔍</button>
+        </form>
+    </div>
+
+    <div class="users-grid">
+        {{#each data}}
+        <div class="user-card">
+
+            <div class="user-header">
+                <h3>{{name}}</h3>
+                <span>{{nameTeam}}</span>
+            </div>
+
+            <div class="user-info">
+                <p>
+                    <strong>🏆 Pontos:</strong>
+                    {{totalsPoint}}
+                </p>
+
+                <p>
+                    <strong>📧 E-mail:</strong>
+                    {{email}}
+                </p>
+            </div>
+
+            <form action="/users/{{id}}?_method=DELETE" method="post">
+                <button type="submit" class="delete-btn">
+                    🗑 Excluir Usuário
+                </button>
+            </form>
+
+        </div>
+        {{/each}}
+    </div>
+
+</div>
+
+
+{{>pagination}}

@@ -1,0 +1,118 @@
+<link rel="stylesheet" href="/css/homeSite.css">
+<title>Bolão FC</title>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>⚽ Bem-vindo ao Bolão FC</h1>
+        <p>
+            Dê seus palpites, acompanhe sua pontuação e dispute o topo do ranking global.
+        </p>
+        {{#if user}}
+         <a href="/home" class="btn-principal">
+            Veja seu desempenho
+        </a>
+        {{else}}
+        <a href="/registro" class="btn-principal">
+            Cadastrar-se
+        </a>
+        {{/if}}
+    </div>
+</section>
+
+<section class="container">
+
+    <div class="container-jogos">
+        <div class="section-header">
+            <h2>🔥 Jogos de Hoje</h2>
+        </div>
+
+        {{#if matches.length}}
+
+           {{#each matches}}
+<div class="match-card">
+
+    <div class="match-info">
+        <span>📅 {{formatDate matchDate}}</span>
+        <span>🏟️ {{stadium.name}}</span>
+        <span class="stage">{{stage}}</span>
+        <span class="match-status {{statusClass}}">
+        {{status}}
+        </span>
+    </div>
+
+    <div class="match-content">
+
+        <div class="team">
+            <img src="{{homeTeam.flag}}" alt="{{homeTeam.name}}">
+            <span>{{homeTeam.name}}</span>
+        </div>
+
+        {{#if (notNull homeScore)}}
+    <div class="score">
+    <span>{{homeScore}}</span>
+    <strong>X</strong>
+    <span>{{awayScore}}</span>
+    </div>
+    {{else}}
+    <div class="score">
+    <span class="versus">VS</span>
+    </div>
+    {{/if}}
+
+        <div class="team away-team">
+            <span>{{awayTeam.name}}</span>
+            <img src="{{awayTeam.flag}}" alt="{{awayTeam.name}}">
+        </div>
+
+    </div>
+
+</div>
+{{/each}}
+
+        {{else}}
+
+           <div class="empty-card">
+    <div class="empty-icon">⚽</div>
+
+    <h3>Sem partidas hoje</h3>
+
+    <p>
+        Não há jogos programados para esta data.
+    </p>
+
+    <a href="/todosjogos" class="empty-btn">
+        Ver próximos jogos
+    </a>
+</div>
+
+        {{/if}}
+    </div>
+
+    <div class="container-ranking">
+
+        <div class="section-header">
+            <h2>🏆 Ranking Global</h2>
+        </div>
+
+        {{#each users}}
+        <div class="ranking-card">
+
+            <div class="ranking-user">
+                <h4>{{name}}</h4>
+                <span>{{nameTeam}}</span>
+            </div>
+
+            <div class="ranking-points">
+                {{totalsPoint}} pts
+            </div>
+
+        </div>
+        {{/each}}
+
+        <a href="/ranking" class="btn-ranking">
+            Ver Ranking Completo →
+        </a>
+
+    </div>
+
+</section>

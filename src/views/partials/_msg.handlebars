@@ -1,0 +1,35 @@
+<head>
+    <link rel="stylesheet" href="/css/msg.css">
+</head>
+
+{{#if success_msg}}
+<div class="flash-container success">
+    <span class="icon">✓</span>
+    <div>
+        <strong>Sucesso</strong>
+        <p>{{success_msg}}</p>
+    </div>
+</div>
+{{/if}}
+
+{{#if error_msg}}
+<div class="flash-container error">
+    <span class="icon">✕</span>
+    <div>
+        <strong>Erro</strong>
+        <p>{{error_msg}}</p>
+    </div>
+</div>
+{{/if}}
+
+<script>
+document.querySelectorAll('.flash-container').forEach(flash => {
+    setTimeout(() => {
+        flash.classList.add('fade-out');
+
+        setTimeout(() => {
+            flash.remove();
+        }, 500);
+    }, 3000);
+});
+</script>

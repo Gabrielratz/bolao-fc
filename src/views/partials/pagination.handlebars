@@ -1,0 +1,33 @@
+<head>
+  <link rel="stylesheet" href="/css/pagination.css">
+</head>
+
+{{#if (gt metadados.totalPages 1)}}
+
+<div class="pagination">
+
+  {{#if (gt metadados.currentPage 1)}}
+    <a class="page-btn" href="?{{queryString filtros page=(decrement metadados.currentPage)}}">
+      ← Anterior
+    </a>
+  {{else}}
+    <span class="page-btn disabled">← Anterior</span>
+  {{/if}}
+
+  <span class="page-info">
+    Página <strong>{{metadados.currentPage}}</strong> 
+    de 
+    <strong>{{metadados.totalPages}}</strong>
+  </span>
+
+  {{#if (lt metadados.currentPage metadados.totalPages)}}
+    <a class="page-btn" href="?{{queryString filtros page=(increment metadados.currentPage)}}">
+      Próxima →
+    </a>
+  {{else}}
+    <span class="page-btn disabled">Próxima →</span>
+  {{/if}}
+
+</div>
+
+{{/if}}

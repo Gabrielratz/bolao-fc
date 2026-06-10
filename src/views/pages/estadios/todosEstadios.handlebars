@@ -1,0 +1,84 @@
+<link rel="stylesheet" href="/css/estadio.css">
+<title>Estadios</title>
+
+<div class="container-estadios">
+
+    <h1 class="titulo">🏟️ Gerenciamento de Estádios</h1>
+
+    <div class="cards-estadios">
+
+        {{#each data}}
+
+        <div class="card-estadio">
+
+            <div class="card-header">
+                <h2>{{name}}</h2>
+                <span class="cidade">{{city}}</span>
+            </div>
+
+            <div class="card-info">
+                <div class="info-box">
+                    <span>Capacidade</span>
+                    <strong>{{capacity}}</strong>
+                </div>
+            </div>
+
+            <hr>
+
+            <form class="form-estadio" action="/estadio/{{id}}?_method=PATCH" method="post">
+
+                <h3>Editar informações</h3>
+
+                <div class="input-group">
+                    <label>Nome do estádio</label>
+                    <input
+                        type="text"
+                        name="name"
+                        value="{{name}}"
+                        required>
+                </div>
+
+                <div class="input-group">
+                    <label>Capacidade</label>
+                    <input
+                        type="number"
+                        name="capacity"
+                        value="{{capacity}}"
+                        required>
+                </div>
+
+                <div class="input-group">
+                    <label>Cidade</label>
+                    <input
+                        type="text"
+                        name="city"
+                        value="{{city}}"
+                        required>
+                </div>
+
+                <button type="submit" class="btn btn-update">
+                    Atualizar
+                </button>
+
+            </form>
+
+            <form action="/estadio/{{id}}?_method=DELETE" method="post">
+
+                <button
+                    type="submit"
+                    class="btn btn-delete"
+                    onclick="return confirm('Deseja realmente excluir este estádio?')">
+                    Excluir Estádio
+                </button>
+
+            </form>
+
+        </div>
+
+        {{/each}}
+
+    </div>
+
+</div>
+
+{{>pagination}}

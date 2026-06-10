@@ -1,0 +1,89 @@
+<link rel="stylesheet" href="/css/todosJogos.css">
+<title>Jogos</title>
+<div class="matches-container">
+
+    <div class="page-header">
+        <h1>⚽ Todos os Jogos</h1>
+        <p>Gerencie resultados e partidas da competição</p>
+    </div>
+
+    {{#each data}}
+
+    <div class="match-card">
+
+        <div class="match-stage">
+            {{stage}}
+        </div>
+
+        <div class="match-scoreboard">
+
+            <div class="team">
+                <div class="team-flag"> <img src="{{homeTeam.flag}}"></div>
+                <div class="team-name">{{homeTeam.name}}</div>
+            </div>
+
+            <div class="score-center">
+                <span class="score">{{homeScore}}</span>
+                <span class="separator">x</span>
+                <span class="score">{{awayScore}}</span>
+            </div>
+
+            <div class="team">
+                <div class="team-flag"><img src="{{awayTeam.flag}}"></div>
+                <div class="team-name">{{awayTeam.name}}</div>
+            </div>
+
+        </div>
+
+        <div class="update-section">
+
+            
+            <div class="left"><h4>Atualizar Resultado</h4>
+            <form action="/jogo/{{id}}?_method=PATCH" method="post" class="update-form">
+            
+                <div class="score-input-group">
+                    <label>{{homeTeam.code}}</label>
+                    <input
+                        type="number"
+                        name="homeScore"
+                        min="0"
+                        value="{{homeScore}}"
+                    >
+                </div>
+
+                <div class="score-input-group">
+                    <label>{{awayTeam.code}}</label>
+                    <input
+                        type="number"
+                        name="awayScore"
+                        min="0"
+                        value="{{awayScore}}"
+                    >
+                </div>
+
+                <button type="submit" class="btn-update">
+                    Salvar Resultado
+                </button>
+
+            </form>
+            </div>
+            <form action="/iniciarjogo/{{id}}?_method=PATCH" method="post" class="update-form">
+            <input type="text" name="status" id="status" value="Em andamento" hidden>
+            <button type="submit" class="btn-update">
+                    Partida iniciada
+                </button>
+            </form>
+        </div>
+
+        <form action="/jogo/{{id}}?_method=DELETE" method="post">
+            <button type="submit" class="btn-delete">
+                Excluir Jogo
+            </button>
+        </form>
+
+    </div>
+
+    {{/each}}
+
+</div>
+{{>pagination}}

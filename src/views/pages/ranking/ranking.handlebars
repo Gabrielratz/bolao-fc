@@ -1,0 +1,101 @@
+<link rel="stylesheet" href="/css/ranking.css">
+<title>Ranking Global</title>
+<div class="ranking-page">
+
+    <div class="ranking-header">
+        <h1>🏆 Ranking Geral</h1>
+        <p>Classificação geral dos participantes</p>
+    </div>
+
+  {{#if meuRanking}}
+
+<div class="meu-ranking">
+
+    <div class="ranking-top">
+        <span class="ranking-badge">
+            👤 SEU DESEMPENHO
+        </span>
+
+        <h2>{{user.nameTeam}}</h2>
+
+        <p>
+            Você está em <strong>#{{meuRanking.posicao}}</strong>
+            no ranking geral
+        </p>
+    </div>
+
+    <div class="ranking-stats">
+
+        <div class="stat">
+            <span>🏆 Posição</span>
+            <strong>#{{meuRanking.posicao}}</strong>
+        </div>
+
+        <div class="stat">
+            <span>⭐ Pontos</span>
+            <strong>{{meuRanking.totalsPoint}}</strong>
+        </div>
+
+        <div class="stat">
+            <span>🎯 Cravadas</span>
+            <strong>{{meuRanking.totalCravadas}}</strong>
+        </div>
+
+    </div>
+
+    </div>
+
+    {{/if}}
+
+    {{#each data}}
+
+    <div class="ranking-card {{#if destaque}}meu-time{{/if}}">
+
+        <div class="ranking-left">
+
+            <div class="medalha">
+
+                {{#if (eq posicao 1)}}
+                    🥇
+                {{else if (eq posicao 2)}}
+                    🥈
+                {{else if (eq posicao 3)}}
+                    🥉
+                {{else}}
+                    <span class="posicao">{{posicao}}</span>
+                {{/if}}
+
+            </div>
+
+            <div class="team-info">
+                <h3>{{nameTeam}}</h3>
+
+                {{#if destaque}}
+                    <span class="tag-usuario">
+                        Seu time
+                    </span>
+                {{/if}}
+            </div>
+
+        </div>
+
+        <div class="ranking-right">
+
+            <div class="pontos">
+                {{totalsPoint}}
+                <span>PTS</span>
+            </div>
+
+            <div class="cravadas">
+                🎯 {{totalCravadas}}
+            </div>
+
+        </div>
+
+    </div>
+
+    {{/each}}
+
+</div>
+
+{{>pagination}}

@@ -1,0 +1,51 @@
+<link rel="stylesheet" href="/css/login.css">
+<title>Bolão FC</title>
+<div class="login-container">
+
+    <div class="login-card">
+
+        <div class="login-header">
+            <img src="/img/WC26_Logo.avif" alt="Logo">
+            <h2>Entrar no Bolão</h2>
+            <p>Faça login para acompanhar seus palpites</p>
+        </div>
+
+        <form action="/login" method="post" class="login-form">
+
+            <div class="input-group">
+                <label for="email">E-mail</label>
+                <input
+                    type="email"
+                    name="email"
+                    id="email"
+                    placeholder="Digite seu e-mail"
+                    required
+                >
+            </div>
+
+            <div class="input-group">
+                <label for="password">Senha</label>
+                <input
+                    type="password"
+                    name="password"
+                    id="password"
+                    placeholder="Digite sua senha"
+                    required
+                >
+            </div>
+    
+
+            <button type="submit" class="btn-loginBody">
+                ENTRAR
+            </button>
+            <div class="register-link">
+            <span>Ainda não possui uma conta?</span>
+            <a href="/registro">Criar conta</a>
+            <a href="/forgot-password">Recuperar senha</a>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>

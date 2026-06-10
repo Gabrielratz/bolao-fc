@@ -1,0 +1,163 @@
+<head>
+    <title>Central {{user.nameTeam}} </title>
+</head>
+<link rel="stylesheet" href="/css/homeUser.css">
+
+
+<div class="dashboard">
+
+    <h1>⚽ Central {{user.nameTeam}}</h1>
+
+    <section class="dashboard-grid">
+
+        <article class="column">
+
+            <div class="card">
+                <h3>Próximas Partidas</h3>
+                {{#if proximasPartidas.length}}
+                {{#each proximasPartidas}}
+                <div class="match-card">
+
+                    <span class="match-date">{{formatDate matchDate}}</span>
+
+                    <div class="teams">
+
+                        <div class="team">
+                            <img src="{{homeTeam.flag}}" alt="{{homeTeam.name}}">
+                            <span>{{homeTeam.name}}</span>
+                        </div>
+
+                        <div class="vs">X</div>
+
+                        <div class="team">
+                            <img src="{{awayTeam.flag}}" alt="{{awayTeam.name}}">
+                            <span>{{awayTeam.name}}</span>
+                        </div>
+
+                    </div>
+                    <a href="/predictions" class="prediction-btn">
+                    Fazer Palpites
+                    </a>
+                </div>
+                {{/each}}
+                {{else}}
+                <div class="empty-card">
+                <div class="empty-icon">⚽</div>
+
+            <h3>Sem jogos hoje</h3>
+
+            <p>
+             A bola volta a rolar em breve. Confira os próximos confrontos da competição.
+            </p>
+
+            <a href="/todosjogos" class="empty-btn">
+                Ver próximos jogos
+            </a>
+            
+                {{/if}}
+
+                
+            </div>
+
+            <div class="card">
+                <h3>Últimos Palpites</h3>
+
+                {{#each ultimosPredictions}}
+
+                <div class="prediction-card">
+
+                    <div class="match-info">
+
+                        <div class="team">
+                            <img src="{{match.homeTeam.flag}}">
+                            <span>{{match.homeTeam.code}}</span>
+                        </div>
+
+                        <div class="score">
+                            {{match.homeScore}} x {{match.awayScore}}
+                        </div>
+
+                        <div class="team">
+                            <img src="{{match.awayTeam.flag}}">
+                            <span>{{match.awayTeam.code}}</span>
+                        </div>
+
+                    </div>
+
+                    <div class="points">
+                        +{{pointsEarned}} pts
+                    </div>
+
+                </div>
+
+                {{/each}}
+            </div>
+
+        </article>
+
+        <article class="column">
+
+            <div class="card">
+                <h3>Ranking das Ligas</h3>
+                {{#each global}}
+                <div class="ranking-card">
+
+                    <div>
+                        <a href="/ranking"><strong>{{leagueName}}</strong></a>
+                    </div>
+
+                    <div class="position">
+                        #{{position}}
+                    </div>
+
+                </div>
+                {{/each}}
+
+                {{#each rankings}}
+
+                <div class="ranking-card">
+
+                    <div>
+                        <a href="/liga/{{code}}"><strong>{{leagueName}}</strong></a>
+                    </div>
+
+                    <div class="position">
+                        #{{position}}
+                    </div>
+
+                </div>
+
+                {{/each}}
+
+            </div>
+
+           <div class="card stats">
+
+    <h3>Seu Desempenho</h3>
+
+    <div class="stats-grid">
+
+        <div class="stat-box">
+            <span>🎯 Cravadas</span>
+            <strong>{{cravadas}}</strong>
+        </div>
+
+        <div class="stat-box">
+            <span>✅ Acertos</span>
+            <strong>{{acertos}}</strong>
+        </div>
+
+        <div class="stat-box">
+            <span>❌ Erros</span>
+            <strong>{{erros}}</strong>
+        </div>
+
+    </div>
+
+</div>
+
+        </article>
+
+    </section>
+
+</div>

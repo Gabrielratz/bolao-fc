@@ -1,0 +1,137 @@
+.matches-container {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.page-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.page-header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    color: #353535;
+}
+
+.page-header p {
+    color: #bdbdbd;
+    font-size: 1rem;
+}
+
+.match-card {
+    background: linear-gradient(145deg, #1c1c1c, #252525);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 18px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    transition: .3s;
+    box-shadow: 0 5px 20px rgba(0,0,0,.25);
+}
+
+.match-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(0,0,0,.4);
+}
+
+.match-stage {
+    background: rgba(255, 193, 7, .12);
+    color: #ffc107;
+    padding: 12px;
+    text-align: center;
+    font-weight: 700;
+    letter-spacing: .5px;
+}
+
+.match-scoreboard {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 25px;
+}
+
+.team {
+    width: 35%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.team-flag img {
+    width: 70px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    box-shadow: 0 3px 10px rgba(0,0,0,.3);
+}
+
+.team-name {
+    color: white;
+    font-weight: 600;
+    text-align: center;
+}
+
+.score-center {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.score {
+    font-size: 2.4rem;
+    font-weight: 800;
+    color: white;
+}
+
+.separator {
+    font-size: 1.5rem;
+    color: #888;
+}
+
+@media (max-width: 768px) {
+
+    .match-scoreboard {
+        padding: 20px 10px;
+    }
+
+    .team-name {
+        font-size: .9rem;
+    }
+
+    .team-flag img {
+        width: 55px;
+        height: 40px;
+    }
+
+    .score {
+        font-size: 2rem;
+    }
+}
+
+.match-stage {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+
+    padding: 12px;
+
+    background: linear-gradient(90deg, #4a3b14, #2d2614, #4a3b14);
+
+    color: #ffc107;
+    font-weight: 700;
+}
+
+.stage-name {
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.stage-date {
+    color: #e0e0e0;
+    font-size: .9rem;
+    font-weight: 500;
+}

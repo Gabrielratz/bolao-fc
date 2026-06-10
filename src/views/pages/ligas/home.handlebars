@@ -1,0 +1,106 @@
+<link rel="stylesheet" href="/css/homeLiga.css">
+<title>Liga - {{league.name}}</title>
+
+<div class="league-page">
+
+    <div class="league-banner">
+        <h1>🏆 {{league.name}}</h1>
+
+        <div class="league-info">
+            <div class="info-card">
+                <span>Código da Liga</span>
+                <strong>{{league.code}}</strong>
+            </div>
+
+            <div class="info-card">
+                <span>Participantes</span>
+                <strong>{{league.users.length}}</strong>
+            </div>
+        </div>
+    </div>
+    {{#if isOwner}}
+<div class="admin-actions">
+    <a href="/editarliga/{{league.code}}" class="config-btn">
+        ⚙️ Configurar Liga
+    </a>
+</div>
+{{/if}}
+    <div class="league-stats">
+
+    <div class="stat-card cravador">
+        <div class="stat-icon">🎯</div>
+        <div>
+            <span>Maior Cravador</span>
+            <strong>{{maiorCravador.nameTeam}}</strong>
+            <p>{{maiorCravador.name}}</p>
+        </div>
+    </div>
+
+    <div class="stat-card acertos">
+        <div class="stat-icon">✅</div>
+        <div>
+            <span>Mais Acertos</span>
+            <strong>{{maiorAcertos.nameTeam}}</strong>
+            <p>{{maiorAcertos.name}}</p>
+        </div>
+    </div>
+
+    <div class="stat-card erros">
+        <div class="stat-icon">❌</div>
+        <div>
+            <span>Mais Erros</span>
+            <strong>{{maiorErros.nameTeam}}</strong>
+            <p>{{maiorErros.name}}</p>
+        </div>
+    </div>
+
+    </div>
+    <div class="ranking-card">
+
+        <div class="ranking-header">
+            <h2>📊 Classificação</h2>
+        </div>
+
+        <div class="ranking-list">
+
+            {{#each league.users}}
+
+            <div class="ranking-item">
+
+                <div class="position">
+                    #{{sum @index 1}}
+                </div>
+
+                <div class="team-info">
+                    <h3>{{nameTeam}}</h3>
+                    <span>{{name}}</span>
+                </div>
+
+                <div class="points">
+                    {{leagueMembers.totalPoints}}
+                    <span>pts</span>
+                </div>
+
+            </div>
+
+            {{/each}}
+
+        </div>
+
+    </div>
+
+  {{#if participaLiga}}
+<form action="/sairliga/{{league.id}}?_method=DELETE" method="post">
+    <button type="submit" class="leave-btn">
+        🚪 Sair da Liga
+    </button>
+</form>
+{{else}}
+<form action="/entrarliga/{{league.id}}" method="post">
+    <button type="submit" class="join-btn">
+        ➕ Entrar na Liga
+    </button>
+</form>
+{{/if}}
+
+</div>

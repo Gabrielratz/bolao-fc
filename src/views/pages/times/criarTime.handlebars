@@ -1,0 +1,43 @@
+<link rel="stylesheet" href="/css/criarTime.css">
+<title>Novos times</title>
+<div class="container-team">
+
+    <div class="card-team">
+
+        <div class="card-header">
+            <h1>⚽ Cadastro de Seleção</h1>
+            <p>Adicione uma nova seleção participante da competição.</p>
+        </div>
+
+        <form action="/time" method="post" class="team-form">
+
+            <div class="input-group">
+                <label for="name">Nome da Seleção</label>
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    placeholder="Ex: Brasil"
+                    required>
+            </div>
+
+            <div class="input-group">
+                <label for="code">Código FIFA</label>
+                <input
+                    type="text"
+                    id="code"
+                    name="code"
+                    maxlength="3"
+                    placeholder="Ex: BRA"
+                    required>
+            </div>
+
+            <button type="submit" class="btn-create">
+                Criar Seleção
+            </button>
+
+        </form>
+
+    </div>
+
+</div>

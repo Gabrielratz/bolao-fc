@@ -1,0 +1,341 @@
+<link rel="stylesheet" href="/css/predictions.css">
+<title>Meus palpites</title>
+<div class="predictions-container">
+
+    <h1 class="page-title">Meus Palpites</h1>
+
+   <div class="navPredictions">
+    <a href="#palpitespendentes">⏳ Pendentes</a>
+    <a href="#palpitesenviados">✅ Enviados</a>
+    <a href="#sempalpite">🎯 Sem Palpite</a>
+    <a href="#partidasencerradas">🏁 Encerradas</a>
+</div>
+
+    <!-- PALPITES PENDENTES -->
+
+    {{#if predictionsPendentes.length}}
+
+    <section>
+
+        <h2 class="section-title pending-title">
+            ⚠️ Palpites Pendentes
+        </h2>
+
+        {{#each predictionsPendentes}}
+
+        <div class="card pending-card" id="#palpitespendentes">
+
+            <div class="card-header">
+                <span>{{match.stage}}</span>
+                <span>{{formatDate match.matchDate}}</span>
+            </div>
+
+            <form action="/predictions/{{id}}?_method=PATCH" method="post">
+
+                <div class="match-row">
+
+                    <div class="team">
+
+                        <img
+                            src="{{match.homeTeam.flag}}"
+                            alt="{{match.homeTeam.name}}">
+
+                        <span>{{match.homeTeam.name}}</span>
+
+                    </div>
+
+                    <div class="score-inputs">
+
+                        <input
+                            type="number"
+                            min="0"
+                            name="homeScorePrediction">
+
+                        <span>x</span>
+
+                        <input
+                            type="number"
+                            min="0"
+                            name="awayScorePrediction">
+
+                    </div>
+
+                    <div class="team team-right">
+
+                        <img
+                            src="{{match.awayTeam.flag}}"
+                            alt="{{match.awayTeam.name}}">
+
+                        <span>{{match.awayTeam.name}}</span>
+
+                    </div>
+
+                </div>
+
+                <button class="btn-submit" type="submit">
+                    Enviar Palpite
+                </button>
+
+            </form>
+
+        </div>
+
+        {{/each}}
+
+    </section>
+
+    {{/if}}
+
+
+    <!-- PALPITES ENVIADOS -->
+
+    {{#if predictionsEnviadas.length}}
+
+    <section>
+
+        <h2 class="section-title success-title" id="palpitesenviados">
+            ✅ Palpites Enviados
+        </h2>
+
+        {{#each predictionsEnviadas}}
+
+        <div class="card sent-card">
+
+            <div class="card-header">
+                <span>{{match.stage}}</span>
+                <span>{{formatDate match.matchDate}}</span>
+            </div>
+
+            <form action="/predictions/{{match.id}}?_method=PATCH" method="post">
+
+                <div class="match-row">
+
+                    <div class="team">
+
+                        <img
+                            src="{{match.homeTeam.flag}}"
+                            alt="{{match.homeTeam.name}}">
+
+                        <span>{{match.homeTeam.name}}</span>
+
+                    </div>
+
+                    <div class="score-inputs">
+
+                        <input
+                            type="number"
+                            min="0"
+                            name="homeScorePrediction"
+                            value="{{homeScorePrediction}}">
+
+                        <span>x</span>
+
+                        <input
+                            type="number"
+                            min="0"
+                            name="awayScorePrediction"
+                            value="{{awayScorePrediction}}">
+
+                    </div>
+
+                    <div class="team team-right">
+
+                        <img
+                            src="{{match.awayTeam.flag}}"
+                            alt="{{match.awayTeam.name}}">
+
+                        <span>{{match.awayTeam.name}}</span>
+
+                    </div>
+
+                </div>
+
+                <button class="btn-submit" type="submit">
+                    Atualizar Palpite
+                </button>
+
+            </form>
+
+        </div>
+
+        {{/each}}
+
+    </section>
+
+    {{/if}}
+
+
+    {{#if matchesWithoutPrediction.length}}
+
+<section>
+
+    <h2 class="section-title open-title" id="sempalpite">
+        🎯 Partidas Sem Palpite
+    </h2>
+
+    {{#each matchesWithoutPrediction}}
+
+    <div class="card open-card">
+
+        <div class="card-header">
+            <span>{{stage}}</span>
+            <span>{{formatDate matchDate}}</span>
+        </div>
+
+        <form action="/predictions/{{id}}" method="post">
+
+            <input type="hidden" name="matchId" value="{{id}}">
+
+            <div class="match-row">
+
+                <div class="team">
+
+                    <img
+                        src="{{homeTeam.flag}}"
+                        alt="{{homeTeam.name}}">
+
+                    <span>{{homeTeam.name}}</span>
+
+                </div>
+
+                <div class="score-inputs">
+
+                    <input
+                        type="number"
+                        min="0"
+                        name="homeScorePrediction"
+                        required>
+
+                    <span>x</span>
+
+                    <input
+                        type="number"
+                        min="0"
+                        name="awayScorePrediction"
+                        required>
+
+                </div>
+
+                <div class="team team-right">
+
+                    <img
+                        src="{{awayTeam.flag}}"
+                        alt="{{awayTeam.name}}">
+
+                    <span>{{awayTeam.name}}</span>
+
+                </div>
+
+            </div>
+
+            <div class="prediction-footer">
+
+                <span class="new-prediction-badge">
+                    Novo Palpite
+                </span>
+
+                <button class="btn-submit" type="submit">
+                    Enviar Palpite
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+    {{/each}}
+
+</section>
+
+{{/if}}
+    <!-- HISTÓRICO -->
+
+    {{#if partidasEncerradas.length}}
+
+    <section>
+
+        <h2 class="section-title history-title" id="partidasencerradas">
+            🏆 Histórico
+        </h2>
+
+        {{#each partidasEncerradas}}
+
+        <div class="card history-card">
+
+            <div class="card-header">
+
+                <span>{{stage}}</span>
+
+                {{#if (eq status "Em andamento")}}
+                <span class="live-badge">
+                    🔴 Ao Vivo
+                </span>
+                {{/if}}
+
+                {{#if (eq status "Encerrado")}}
+                <span class="finished-badge">
+                    ✔ Encerrado
+                </span>
+                {{/if}}
+
+            </div>
+
+            <div class="match-row">
+
+                <div class="team">
+
+                    <img src="{{homeTeam.flag}}">
+                    <span>{{homeTeam.name}}</span>
+
+                </div>
+
+                <div class="official-score">
+                    {{homeScore}} x {{awayScore}}
+                </div>
+
+                <div class="team team-right">
+
+                    <img src="{{awayTeam.flag}}">
+                    <span>{{awayTeam.name}}</span>
+
+                </div>
+
+            </div>
+
+            {{#if prediction.id}}
+
+            <div class="prediction-result">
+
+                Seu palpite:
+                <strong>
+                    {{prediction.homeScorePrediction}}
+                    x
+                    {{prediction.awayScorePrediction}}
+                </strong>
+
+            </div>
+
+            <div class="points-earned">
+
+                +{{prediction.pointsEarned}} pontos
+
+            </div>
+
+            {{else}}
+
+            <div class="no-prediction">
+                Nenhum palpite enviado.
+            </div>
+
+            {{/if}}
+
+        </div>
+
+        {{/each}}
+
+    </section>
+
+    {{/if}}
+
+</div>

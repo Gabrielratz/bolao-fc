@@ -1,0 +1,77 @@
+<link rel="stylesheet" href="/css/criarJogo.css">
+<title>Jogos</title>
+
+<div class="create-match-container">
+
+    <div class="create-match-header">
+        <h2>⚽ Criar Jogo</h2>
+        <p>Cadastre uma nova partida da competição</p>
+    </div>
+
+    <form action="/jogo/{{copa.id}}" method="post" class="create-match-form">
+
+        <div class="form-group">
+            <label>Estádio</label>
+            <select name="stadiumId" required>
+                {{#each copa.stadiums}}
+                <option value="{{id}}">  {{name}}</option>
+                {{/each}}
+            </select>
+        </div>
+
+        <div class="teams-container">
+
+            <div class="form-group">
+                <label>Mandante</label>
+                <select name="homeTeamId" required>
+                    {{#each time}}
+                    <option value="{{id}}"> {{name}} </option>
+                    {{/each}}
+                </select>
+            </div>
+
+            <div class="vs-icon">
+                VS
+            </div>
+
+            <div class="form-group">
+                <label>Visitante</label>
+                <select name="awayTeamId" required>
+                    {{#each time}}
+                    <option value="{{id}}"> {{name}}</option>
+                    {{/each}}
+                </select>
+            </div>
+
+        </div>
+
+        <div class="form-group">
+            <label>Fase da Competição</label>
+            <select name="stage" required>
+                <option value="Fase de grupos">Fase de grupos</option>
+                <option value="16 avos">16 avos</option>
+                <option value="Oitavas">Oitavas</option>
+                <option value="Quartas">Quartas</option>
+                <option value="Semi">Semifinal</option>
+                <option value="3 Lugar">Terceiro Lugar</option>
+                <option value="Final">Final</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Data e Horário</label>
+            <input
+                type="datetime-local"
+                name="matchDate"
+                id="matchDate"
+                required
+            >
+        </div>
+
+        <button type="submit" class="btn-create-match">
+            Criar Partida
+        </button>
+
+    </form>
+
+</div>

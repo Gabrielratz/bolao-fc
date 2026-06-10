@@ -1,0 +1,150 @@
+body {
+    background: #f4f6f9;
+    font-family: "Segoe UI", sans-serif;
+}
+
+.container-edit-team {
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+.card-edit-team {
+    width: 100%;
+    max-width: 750px;
+    background: white;
+    border-radius: 25px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0,0,0,.08);
+}
+
+.team-header {
+    background: linear-gradient(
+        135deg,
+        #0f172a,
+        #1e3a8a
+    );
+    color: white;
+    padding: 30px;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.flag-preview img {
+    width: 90px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 3px solid rgba(255,255,255,.3);
+}
+
+.flag-placeholder {
+    width: 90px;
+    height: 60px;
+    background: rgba(255,255,255,.15);
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+}
+
+.team-info h1 {
+    margin-bottom: 5px;
+}
+
+.team-info span {
+    background: rgba(255,255,255,.15);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: 600;
+}
+
+.edit-form {
+    padding: 35px;
+}
+
+.edit-form h2 {
+    margin-bottom: 25px;
+    color: #1f2937;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #374151;
+}
+
+.input-group input {
+    padding: 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 12px;
+    font-size: 1rem;
+    transition: .3s;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 4px rgba(37,99,235,.15);
+}
+
+.btn-update {
+    width: 100%;
+    border: none;
+    padding: 15px;
+    border-radius: 12px;
+    background: #16a34a;
+    color: white;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.btn-update:hover {
+    background: #15803d;
+}
+
+.danger-zone {
+    margin: 0 35px 35px;
+    padding: 25px;
+    border: 2px solid #fecaca;
+    background: #fef2f2;
+    border-radius: 15px;
+}
+
+.danger-zone h3 {
+    color: #b91c1c;
+    margin-bottom: 10px;
+}
+
+.danger-zone p {
+    color: #7f1d1d;
+    margin-bottom: 20px;
+}
+
+.btn-delete {
+    width: 100%;
+    border: none;
+    padding: 15px;
+    border-radius: 12px;
+    background: #dc2626;
+    color: white;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.btn-delete:hover {
+    background: #b91c1c;
+}
+

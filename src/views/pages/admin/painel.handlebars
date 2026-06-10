@@ -1,0 +1,51 @@
+<link rel="stylesheet" href="/css/admin.css">
+<title>Admin</title>
+<div class="admin-dashboard">
+
+    <h1 class="dashboard-title">⚙️ Painel Administrativo</h1>
+
+    <div class="stats-grid">
+
+        <a href="/jogos?status=Em+Andamento" class="stat-card warning">
+            <span class="stat-icon">⚽</span>
+            <div>
+                <h3>Partidas em Aberto</h3>
+                <strong>{{partidasAbertas}}</strong>
+            </div>
+        </a>
+
+        <a href="/todospredictions?status=Em+Andamento" class="stat-card danger">
+            <span class="stat-icon">🚨</span>
+            <div>
+                <h3>Palpites com Erro</h3>
+                <strong>{{predictionsErros}}</strong>
+            </div>
+        </a>
+
+    </div>
+
+    <div class="actions-grid">
+
+        <a href="/estadios" class="action-card">
+            🏟️ Ajustar Estádios
+        </a>
+
+        <a href="/copas" class="action-card">
+            🏆 Ajustar Copas
+        </a>
+
+        <a href="/ligas" class="action-card">
+            👥 Verificar Ligas
+        </a>
+
+        <a href="/users" class="action-card">
+            👤 Usuários
+        </a>
+
+        <a href="/jogo/2026" class="action-card primary">
+            ➕ Criar Jogos Copa 2026
+        </a>
+
+    </div>
+
+</div>

@@ -1,0 +1,111 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    min-height: 100vh;
+    background:
+        linear-gradient(
+            rgba(4,16,44,.95),
+            rgba(7,25,68,.95)
+        );
+    font-family: 'Segoe UI', sans-serif;
+    color: white;
+}
+
+.worldcups-container{
+    max-width: 1400px;
+    margin: auto;
+    padding: 40px;
+}
+
+.page-header{
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.page-header h1{
+    font-size: 3rem;
+    color: #FFD700;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.page-header p{
+    color: #d9d9d9;
+    font-size: 1.1rem;
+}
+
+.cups-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fill,minmax(320px,1fr));
+    gap: 25px;
+}
+
+.cup-card{
+    background: rgba(255,255,255,.05);
+    border: 2px solid rgba(255,215,0,.15);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: .3s;
+    backdrop-filter: blur(10px);
+}
+
+.cup-card:hover{
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(255,215,0,.2);
+    border-color: rgba(255,215,0,.5);
+}
+
+.cup-card-header{
+    background: linear-gradient(
+        135deg,
+        #FFD700,
+        #f1b900
+    );
+    padding: 25px;
+    text-align: center;
+}
+
+.cup-year{
+    font-size: 2rem;
+    font-weight: bold;
+    color: #08173f;
+}
+
+.cup-info{
+    padding: 25px;
+}
+
+.cup-info p{
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 18px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(255,255,255,.1);
+}
+
+.cup-info p:last-child{
+    margin-bottom: 0;
+    border-bottom: none;
+}
+
+.cup-info strong{
+    color: #FFD700;
+    font-size: .95rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.cup-info span{
+    font-size: 1.1rem;
+    color: white;
+}
+
+a {
+    text-decoration: none;
+}

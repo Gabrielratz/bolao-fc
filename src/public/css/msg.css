@@ -1,0 +1,128 @@
+.flash-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+
+    min-width: 320px;
+    max-width: 450px;
+
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    padding: 16px 20px;
+    border-radius: 12px;
+
+    color: white;
+    font-family: sans-serif;
+
+    box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+
+    z-index: 9999;
+
+    animation: slideIn .4s ease;
+}
+
+.flash-container strong {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 1rem;
+}
+
+.flash-container p {
+    margin: 0;
+    font-size: .9rem;
+}
+
+.flash-container .icon {
+    font-size: 1.6rem;
+    font-weight: bold;
+}
+
+.success {
+    background: linear-gradient(
+        135deg,
+        #16a34a,
+        #22c55e
+    );
+    border-left: 5px solid #14532d;
+}
+
+.error {
+    background: linear-gradient(
+        135deg,
+        #dc2626,
+        #ef4444
+    );
+    border-left: 5px solid #7f1d1d;
+}
+
+.fade-out {
+    animation: fadeOut .5s forwards;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+}
+
+@media (max-width: 600px) {
+    .flash-container {
+        right: 10px;
+        left: 10px;
+        min-width: auto;
+        max-width: none;
+    }
+}
+
+.flash-container:empty {
+    display: none;
+}
+
+
+.flash-container {
+    overflow: hidden;
+}
+
+.flash-container::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+
+    height: 4px;
+    width: 100%;
+
+    background: rgba(255,255,255,.4);
+
+    animation: progress 3s linear forwards;
+}
+
+@keyframes progress {
+    from {
+        width: 100%;
+    }
+
+    to {
+        width: 0%;
+    }
+}

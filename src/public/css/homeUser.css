@@ -1,0 +1,275 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    background: #0f172a;
+    color: #fff;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.dashboard{
+    width: 95%;
+    max-width: 1400px;
+    margin: 30px auto;
+}
+
+.dashboard h1{
+    margin-bottom: 25px;
+    font-size: 2.2rem;
+    color: #fbbf24;;
+}
+
+.dashboard-grid{
+    display: flex;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.column{
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.card{
+    background: #1e293b;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 5px 20px rgba(0,0,0,.25);
+}
+
+.card h3{
+    margin-bottom: 18px;
+     color: #fbbf24;
+}
+
+.match-card,
+.prediction-card,
+.ranking-card{
+    background: #334155;
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 12px;
+}
+
+.match-date{
+    display: block;
+    text-align: center;
+    margin-bottom: 10px;
+    color: #94a3b8;
+    font-size: .9rem;
+}
+
+.teams,
+.match-info{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.team{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.team img{
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.vs{
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #fbbf24;;
+}
+
+.score{
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #f8fafc;
+}
+
+.points{
+    margin-top: 10px;
+    text-align: right;
+    color: #22c55e;
+    font-weight: bold;
+}
+
+.ranking-card{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.position{
+    background: #fbbf24;
+    color: #111827;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+
+
+.prediction-btn{
+    display: block;
+    width: fit-content;
+    margin: 15px auto 0;
+    padding: 10px 18px;
+
+    background: linear-gradient(
+        135deg,
+        #fbbf24,
+        #f59e0b
+    );
+
+    color: #111827;
+    text-decoration: none;
+    font-weight: 700;
+    border-radius: 10px;
+
+    transition: .25s;
+}
+
+.prediction-btn:hover{
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(251,191,36,.35);
+}
+
+.prediction-btn:active{
+    transform: translateY(0);
+}
+
+@media(max-width: 900px){
+
+    .dashboard-grid{
+        flex-direction: column;
+    }
+
+    .column{
+        width: 100%;
+    }
+
+}
+
+.ranking-card a{
+    text-decoration: none;
+    color: #fbbf24;
+}
+
+.stats-grid{
+    display: flex;
+    gap: 15px;
+    justify-content: space-between;
+    margin-top: 15px;
+}
+
+.stat-box{
+    flex: 1;
+    background: #334155;
+    border-radius: 14px;
+    padding: 20px 10px;
+    text-align: center;
+
+    transition: .25s;
+}
+
+.stat-box:hover{
+    transform: translateY(-3px);
+}
+
+.stat-box span{
+    display: block;
+    font-size: 1.5rem;
+    color: #cbd5e1;
+    margin-bottom: 12px;
+}
+
+.stat-box strong{
+    display: block;
+    font-size: 3rem;
+    font-weight: 800;
+    color: #fbbf24;
+    line-height: 1;
+}
+
+.stat-box strong{
+    font-size: 4rem;
+}
+
+.stat-box{
+    border: 2px solid rgba(251,191,36,.25);
+}
+
+
+.empty-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 40px 30px;
+    margin: 20px 0;
+
+    background: linear-gradient(135deg, #1e293b, #334155);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 18px;
+
+    text-align: center;
+    color: #fff;
+
+    box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+}
+
+.empty-icon {
+    font-size: 3rem;
+    margin-bottom: 15px;
+}
+
+.empty-card h3 {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.empty-card p {
+    margin: 10px 0 25px;
+    color: #cbd5e1;
+    max-width: 400px;
+    line-height: 1.5;
+}
+
+.empty-btn {
+    display: inline-block;
+
+    padding: 12px 24px;
+
+    background: #22c55e;
+    color: #fff;
+
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+
+    transition: all 0.2s ease;
+}
+
+.empty-btn:hover {
+    transform: translateY(-2px);
+    background: #16a34a;
+    box-shadow: 0 5px 15px rgba(34, 197, 94, 0.3);
+}
+
+@media (max-width: 720px){
+    .stats-grid{
+    flex-direction: column;
+}
+
+}

@@ -1,0 +1,39 @@
+<link rel="stylesheet" href="/css/todasCopas.css">
+<title>Copas</title>
+<div class="worldcups-container">
+
+    <div class="page-header">
+        <h1>🏆 Todas as Copas do Mundo</h1>
+        <p>Histórico completo das competições cadastradas</p>
+    </div>
+
+    <div class="cups-grid">
+        {{#each copa}}
+        <a href="/copa/{{year}}" class="cup-card">
+
+            <div class="cup-card-header">
+                <span class="cup-year">{{year}}</span>
+            </div>
+
+            <div class="cup-info">
+                <p>
+                    <strong>🌍 País sede</strong>
+                    <span>{{hostCountry}}</span>
+                </p>
+
+                <p>
+                    <strong>📅 Início</strong>
+                    <span>{{startDate}}</span>
+                </p>
+
+                <p>
+                    <strong>🏁 Encerramento</strong>
+                    <span>{{endDate}}</span>
+                </p>
+            </div>
+        
+        </a>
+        {{/each}}
+    </div>
+
+</div>

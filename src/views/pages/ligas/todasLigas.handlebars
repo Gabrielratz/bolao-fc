@@ -1,0 +1,81 @@
+<link rel="stylesheet" href="/css/todasLigas.css">
+<title>Ligas</title>
+
+<div class="search-container">
+    <form action="/ligas" method="get" class="search-form">
+        <input
+            type="text"
+            name="name"
+            id="name"
+            placeholder="🔍 Buscar liga..."
+        >
+
+        <button type="submit">
+            Buscar
+        </button>
+    </form>
+</div>
+<div class="create-league-container">
+    <a href="/novaliga" class="create-league-btn">
+        ➕ Criar uma Nova Liga
+    </a>
+</div>
+<div class="league-container">
+
+
+{{#each data}}
+
+<div class="league-card {{#if isPrivate}}private{{else}}public{{/if}}">
+
+    <div class="league-header">
+        <h2>{{name}}</h2>
+
+        {{#if isPrivate}}
+            <span class="badge private-badge">🔒 Privada</span>
+            
+        {{else}}
+            <span class="badge public-badge">🌎 Pública</span>
+            
+        {{/if}}
+    </div>
+
+    <p class="league-description">
+        {{description}}
+    </p>
+
+    <form action="/entrarliga/{{id}}" method="post">
+
+    {{#if isPrivate}}
+        <div class="code-group">
+            <label for="code">Código da Liga</label>
+            <input
+                type="text"
+                name="code"
+                class="code-input"
+                placeholder="🔑 Código da liga"
+                required
+            >
+        </div>
+    {{/if}}
+
+    <div class="league-actions">
+        <button type="submit" class="join-btn">
+            Entrar na Liga
+        </button>
+
+        {{#unless isPrivate}}
+            <a href="/liga/{{code}}" class="view-btn">
+                👁 Ver Liga
+            </a>
+        {{/unless}}
+    </div>
+
+</form>
+
+</div>
+
+{{/each}}
+
+</div>
+
+{{>pagination}}

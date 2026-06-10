@@ -1,0 +1,190 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+    background:
+    linear-gradient(
+        135deg,
+        #04102c,
+        #0a1f52
+    );
+    font-family:'Segoe UI',sans-serif;
+    color:white;
+}
+
+.admin-worldcup{
+    max-width:1400px;
+    margin:auto;
+    padding:40px;
+}
+
+.header{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.header h1{
+    font-size:3rem;
+    color:#FFD700;
+    margin-bottom:10px;
+}
+
+.header p{
+    color:#cfcfcf;
+}
+
+.content{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(450px,1fr));
+    gap:30px;
+}
+
+.card{
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,215,0,.2);
+    border-radius:20px;
+    padding:30px;
+    backdrop-filter:blur(10px);
+}
+
+.card h2{
+    color:#FFD700;
+    margin-bottom:25px;
+    border-bottom:1px solid rgba(255,255,255,.1);
+    padding-bottom:15px;
+}
+
+.form-group{
+    display:flex;
+    flex-direction:column;
+    margin-bottom:18px;
+}
+
+.form-group label{
+    margin-bottom:8px;
+    font-weight:600;
+}
+
+.form-group input{
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    background:rgba(255,255,255,.08);
+    color:white;
+    font-size:15px;
+}
+
+.form-group input:focus{
+    outline:none;
+    box-shadow:0 0 12px rgba(255,215,0,.4);
+}
+
+input[type="date"]{
+    color-scheme:dark;
+}
+
+button{
+    width:100%;
+    border:none;
+    padding:14px;
+    border-radius:12px;
+    cursor:pointer;
+    font-weight:bold;
+    margin-top:10px;
+    transition:.3s;
+}
+
+button:hover{
+    transform:translateY(-3px);
+}
+
+.btn-primary{
+    background:#FFD700;
+    color:#04102c;
+}
+
+.btn-primary:hover{
+    box-shadow:0 10px 20px rgba(255,215,0,.3);
+}
+
+.btn-success{
+    background:#00b894;
+    color:white;
+}
+
+.btn-success:hover{
+    box-shadow:0 10px 20px rgba(0,184,148,.3);
+}
+
+.btn-danger{
+    background:#e63946;
+    color:white;
+    margin-top:15px;
+}
+
+.btn-danger:hover{
+    box-shadow:0 10px 20px rgba(230,57,70,.3);
+}
+
+.stadiums{
+    display:grid;
+    gap:15px;
+    margin-top:25px;
+}
+
+.stadium-card{
+    background:rgba(255,255,255,.06);
+    border-left:4px solid #FFD700;
+    padding:15px;
+    border-radius:10px;
+    width: 50%;
+    margin: auto;
+}
+
+h2{
+    text-align: center;
+}
+
+.stadium-card h3{
+    color:#FFD700;
+    margin-bottom:8px;
+}
+
+.btn-stadium{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+
+    width:100%;
+    margin-top:15px;
+    padding:12px;
+
+    text-decoration:none;
+    font-weight:600;
+    font-size:14px;
+
+    color:white;
+    background:linear-gradient(
+        135deg,
+        #2563eb,
+        #1d4ed8
+    );
+
+    border-radius:10px;
+    transition:.3s;
+    border:1px solid rgba(255,255,255,.1);
+}
+
+.btn-stadium:hover{
+    transform:translateY(-2px);
+    box-shadow:0 8px 18px rgba(37,99,235,.4);
+}
+
+.btn-stadium:active{
+    transform:scale(.98);
+}

@@ -1,0 +1,83 @@
+<link rel="stylesheet" href="/css/registro.css">
+<title>Bolão FC</title>
+<div class="register-container">
+
+    <div class="register-card">
+
+        <div class="register-header">
+            <img src="/img/WC26_Logo.avif" alt="Logo">
+            <h2>Criar Conta</h2>
+            <p>Participe do maior bolão da Copa do Mundo</p>
+        </div>
+
+        <form action="/register" method="post" class="register-form">
+
+            <div class="input-group">
+                <label for="email">E-mail</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Digite seu e-mail"
+                    required
+                >
+            </div>
+
+            <div class="input-group">
+                <label for="name">Seu nome</label>
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    placeholder="Digite seu nome"
+                    required
+                >
+            </div>
+
+            <div class="input-group">
+                <label for="nameTeam">Nome do Time 🏆</label>
+                <input
+                    type="text"
+                    id="nameTeam"
+                    name="nameTeam"
+                    placeholder="Ex: Os Craques FC"
+                    required
+                >
+            </div>
+
+            <div class="input-group">
+                <label for="password">Senha</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Crie uma senha"
+                    required
+                >
+            </div>
+
+            <div class="input-group">
+                <label for="confirmPassword">Confirmar Senha</label>
+                <input
+                    type="password"
+                    id="confirmPassword"
+                    name="confirmPassword"
+                    placeholder="Repita sua senha"
+                    required
+                >
+            </div>
+
+            <button type="submit" class="btn-register">
+                CRIAR CONTA
+            </button>
+
+        </form>
+
+        <div class="login-link">
+            <span>Já possui uma conta?</span>
+            <a href="/login">Entrar</a>
+        </div>
+
+    </div>
+
+</div>

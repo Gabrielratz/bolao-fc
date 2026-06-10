@@ -1,0 +1,93 @@
+<link rel="stylesheet" href="/css/infoTime.css">
+<title> Times </title>
+<div class="container-edit-team">
+
+    <div class="card-edit-team">
+
+        <div class="team-header">
+
+            <div class="flag-preview">
+                {{#if time.flag}}
+                    <img src="{{time.flag}}" alt="{{time.name}}">
+                {{else}}
+                    <div class="flag-placeholder">⚽</div>
+                {{/if}}
+            </div>
+
+            <div class="team-info">
+                <h1>{{time.name}}</h1>
+                <span>{{time.code}}</span>
+            </div>
+
+        </div>
+
+        <form
+            action="/time/{{time.id}}?_method=PATCH"
+            method="post"
+            class="edit-form">
+
+            <h2>Editar Informações</h2>
+
+            <div class="input-group">
+                <label for="name">Nome da Seleção</label>
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    value="{{time.name}}"
+                    required>
+            </div>
+
+            <div class="input-group">
+                <label for="code">Código FIFA</label>
+                <input
+                    type="text"
+                    id="code"
+                    name="code"
+                    value="{{time.code}}"
+                    maxlength="3"
+                    required>
+            </div>
+
+            <div class="input-group">
+                <label for="flag">URL da Bandeira</label>
+                <input
+                    type="text"
+                    id="flag"
+                    name="flag"
+                    value="{{time.flag}}">
+            </div>
+
+            <button type="submit" class="btn-update">
+                💾 Salvar Alterações
+            </button>
+
+        </form>
+
+        <div class="danger-zone">
+
+            <h3>Zona de Perigo</h3>
+            <p>
+                Esta ação removerá permanentemente a seleção.
+            </p>
+
+            <form
+                action="/time/{{time.id}}?_method=DELETE"
+                method="post">
+
+                <button
+                    type="submit"
+                    class="btn-delete"
+                    onclick="return confirm('Tem certeza que deseja excluir esta seleção?')">
+
+                    🗑️ Excluir Seleção
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>

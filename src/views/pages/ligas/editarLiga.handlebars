@@ -1,0 +1,101 @@
+<link rel="stylesheet" href="/css/editarLiga.css">
+<title>Liga - {{league.name}}</title>
+<div class="edit-league-container">
+
+    <div class="owner-card">
+        <h1>⚙️ Configurações da Liga</h1>
+
+        <div class="owner-info">
+            <div class="avatar">
+                {{owner.nameTeam.[0]}}
+            </div>
+
+            <div>
+                <h3>{{owner.nameTeam}}</h3>
+                <p>{{owner.name}}</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="edit-card">
+
+        <h2>✏️ Editar Informações</h2>
+
+        <form action="/editarliga/{{league.code}}?_method=PATCH" method="post">
+
+            <div class="form-group">
+                <label for="name">Nome da Liga</label>
+                <input
+                    type="text"
+                    name="name"
+                    id="name"
+                    value="{{league.name}}"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label for="description">Descrição</label>
+                <textarea
+                    name="description"
+                    id="description"
+                    rows="5"
+                    required>{{league.description}}</textarea>
+            </div>
+
+            <button type="submit" class="save-btn">
+                💾 Salvar Alterações
+            </button>
+
+        </form>
+
+    </div>
+
+    <div class="danger-zone">
+
+        <h2>⚠️ Zona de Perigo</h2>
+
+        <p>
+            Excluir uma liga removerá permanentemente todos os participantes,
+            palpites e informações relacionadas.
+        </p>
+
+        <form action="/liga/{{league.code}}?_method=DELETE" method="post">
+            <button
+                type="submit"
+                class="delete-btn"
+                onclick="return confirm('Tem certeza que deseja excluir esta liga?')">
+                🗑️ Excluir Liga
+            </button>
+        </form>
+
+    </div>
+    <div class="members-card">
+
+    <h2>👥 Membros da Liga</h2>
+
+    <div class="members-list">
+        
+        {{#each league.users}}
+        <form action="/expulsar/{{id}}/{{@root.league.id}}?_method=DELETE" method="post" class="member-item">
+
+            <div class="member-avatar">
+            {{initial name}}
+            </div>
+
+            <div class="member-info">
+                <h4>{{name}}</h4>
+                <p>{{nameTeam}}</p>
+            </div>
+
+            <button type="submit" class="kick-btn">
+                Expulsar
+            </button>
+
+        </form>
+        
+        {{/each}}
+    </div>
+
+</div>
+</div>
+

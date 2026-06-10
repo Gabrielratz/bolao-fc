@@ -1,0 +1,62 @@
+<link rel="stylesheet" href="/css/todosTimes.css">
+<title>Times</title>
+
+
+<div class="container-teams">
+
+      <div class="actions">
+
+        <form action="/times" method="post" class="search-form">
+
+            <input
+                type="text"
+                name="name"
+                id="name"
+                placeholder="Pesquisar seleção...">
+
+            <button type="submit">
+                🔍
+            </button>
+
+        </form>
+
+        <a href="/time/criar" class="btn-new">
+            + Nova Seleção
+        </a>
+
+    </div>
+
+    <div class="teams-grid">
+
+        {{#each data}}
+
+        <div class="team-card">
+
+            <div class="team-flag">
+                 {{#if flag}}
+            <img src="{{flag}}" alt="{{name}}">
+            {{else}}
+            <div class="flag-placeholder">
+            🏆
+         </div>
+            {{/if}}
+            </div>
+
+            <div class="team-content">
+                <h2>{{name}}</h2>
+                <span class="team-code">{{code}}</span>
+            </div>
+
+            <a href="/time/{{code}}" class="btn-edit">
+                ✏️ Editar
+            </a>
+
+        </div>
+
+        {{/each}}
+
+    </div>
+
+</div>
+
+{{>pagination}}

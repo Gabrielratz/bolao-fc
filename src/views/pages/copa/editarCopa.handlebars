@@ -1,0 +1,100 @@
+<link rel="stylesheet" href="/css/editarCopa.css">
+<title>Copas</title>
+<div class="admin-worldcup">
+
+    <div class="header">
+        <h1>🏆 Gerenciar Copa {{copa.year}}</h1>
+        <p>Edite as informações da competição e cadastre os estádios oficiais.</p>
+    </div>
+
+    <div class="content">
+
+        <!-- EDITAR COPA -->
+        <div class="card">
+            <h2>Informações da Copa</h2>
+
+            <form action="/editarcopa/{{copa.id}}?_method=PATCH" method="post">
+
+                <div class="form-group">
+                    <label>País sede</label>
+                    <input type="text" name="hostCountry" value="{{copa.hostCountry}}" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Ano</label>
+                    <input type="number" name="year" value="{{copa.year}}">
+                </div>
+
+                <div class="form-group">
+                    <label>Data de início</label>
+                    <input type="date" name="startDate" value="{{copa.startDate}}">
+                </div>
+
+                <div class="form-group">
+                    <label>Data de término</label>
+                    <input type="date" name="endDate" value="{{copa.endDate}}">
+                </div>
+
+                <button class="btn-primary" type="submit">
+                    Salvar Alterações
+                </button>
+
+            </form>
+
+            <form action="/copa/{{copa.id}}?_method=DELETE" method="post">
+                <button class="btn-danger" type="submit">
+                    Excluir Copa
+                </button>
+            </form>
+        </div>
+
+        <!-- ESTÁDIOS -->
+        <div class="card">
+            <h2>Adicionar Estádio</h2>
+
+            <form action="/estadio/{{copa.id}}" method="post">
+
+                <div class="form-group">
+                    <label>Nome do estádio</label>
+                    <input type="text" name="name">
+                </div>
+
+                <div class="form-group">
+                    <label>Capacidade</label>
+                    <input type="number" name="capacity">
+                </div>
+
+                <div class="form-group">
+                    <label>Cidade</label>
+                    <input type="text" name="city">
+                </div>
+
+                <button class="btn-success" type="submit">
+                    🏟️ Cadastrar Estádio
+                </button>
+
+            </form>
+        </div>
+
+    </div>
+
+</div>
+
+<h2>Estádios Cadastrados</h2>
+
+<div class="stadiums">
+
+{{#each copa.stadiums}}
+
+<div class="stadium-card">
+    <h3>{{name}}</h3>
+    <p>📍 {{city}}</p>
+    <p>👥 {{capacity}} lugares</p>
+    <a href="/estadios" class="btn-stadium">
+    ✏️ Editar Estádio
+    </a>
+</div>
+
+{{/each}}
+
+</div>
