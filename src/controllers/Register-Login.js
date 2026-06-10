@@ -67,7 +67,7 @@ if (!validation.success) {
     const errors = validation.error.issues.map(err => err.message);
 
     req.flash('error_msg', errors.join(' | '));
-    return res.redirect('/register');
+    return res.redirect('/registro');
   }
 
   try {
