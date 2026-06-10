@@ -13,112 +13,131 @@ async function criarPalpite(req, res) {
         homeScorePrediction: z.coerce.number(),
         awayScorePrediction: z.coerce.number()
     })
+
     const validation = CreateSchema.safeParse(req.body)
-    
-    if(!validation.success){
-        req.flash("error_msg", "Preencha corretamente")
-        return res.redirect('/predictions')
+
+    if (!validation.success) {
+        return res.status(400).json({
+            success: false,
+            message: "Preencha corretamente"
+        })
     }
 
-    if(!user){
-        req.flash("error_msg", "Você precisa estar logado")
-        return res.redirect("/login")
+    if (!user) {
+        return res.status(401).json({
+            success: false,
+            message: "Você precisa estar logado"
+        })
     }
 
-    if(!matchId){
-        req.flash("error_msg", "Partida inválida")
-        return res.redirect('/predictions')
-    }
+    try {
 
-    try{
-
-        
-        const existing = await Prediction.findAll({
+        const existing = await Prediction.findOne({
             where: {
-                matchId: matchId,
+                matchId,
                 userId: user.id
             }
         })
-        if(existing.length > 0){
-        req.flash("error_msg", "Você já possui um palpite nesse jogo")
-        return res.redirect('/predictions')
+
+        if (existing) {
+            return res.status(400).json({
+                success: false,
+                message: "Você já possui um palpite nesse jogo"
+            })
         }
 
-        const partida = await Match.findOne({
-            where: {
-                id: matchId
-            }
-        })
-        if(!partida){
-            return res.redirect('/predictions')
+        const partida = await Match.findByPk(matchId)
+
+        if (!partida) {
+            return res.status(404).json({
+                success: false,
+                message: "Partida não encontrada"
+            })
         }
-        if (partida.matchDate <= agora){
-            req.flash("error_msg", "Partida já iniciada, prediction indisponível")
-            return res.redirect('/predictions')
-        }
-        if(partida.status !== 'Não começou'){
-            req.flash("error_msg", "Partida já iniciada, prediction indisponível")
-            return res.redirect('/predictions')
+
+        if (
+            partida.matchDate <= agora ||
+            partida.status !== 'Não começou'
+        ) {
+            return res.status(400).json({
+                success: false,
+                message: "Partida já iniciada, prediction indisponível"
+            })
         }
 
         await Prediction.create({
             ...validation.data,
-            matchId: matchId,
+            matchId,
             userId: user.id
         })
-        req.flash("success_msg", "Palpite criado com sucesso")
-        return res.redirect('/predictions')
 
-    }
-    catch(err){
-        req.flash("error_msg", "Ocorreu um erro", err)
-        return res.redirect('/predictions')
+        return res.json({
+            success: true,
+            message: "Palpite criado com sucesso"
+        })
+
+    } catch (err) {
+
+        console.error(err)
+
+        return res.status(500).json({
+            success: false,
+            message: "Ocorreu um erro"
+        })
     }
 }
 
 
 async function editarPalpite(req, res) {
-    const user = req.user
-    const matchId = req.params.id
-    const agora = new Date()
+    const user = req.user;
+    const matchId = req.params.id;
+    const agora = new Date();
 
     const CreateSchema = z.object({
         homeScorePrediction: z.coerce.number(),
         awayScorePrediction: z.coerce.number()
-    })
+    });
 
-    const validation = CreateSchema.safeParse(req.body)
-
-    if (!validation.success) {
-        req.flash("error_msg", "Preencha corretamente")
-        return res.redirect('/predictions')
-    }
+    const validation = CreateSchema.safeParse(req.body);
 
     if (!user) {
-        req.flash("error_msg", "Você precisa estar logado")
-        return res.redirect("/login")
+        return res.status(401).json({
+            success: false,
+            message: "Você precisa estar logado"
+        });
     }
 
     if (!matchId) {
-        req.flash("error_msg", "Partida inválida")
-        return res.redirect('/predictions')
+        return res.status(400).json({
+            success: false,
+            message: "Partida inválida"
+        });
+    }
+
+    if (!validation.success) {
+        return res.status(400).json({
+            success: false,
+            message: "Preencha corretamente"
+        });
     }
 
     try {
         const partida = await Match.findOne({
-            where: {
-                id: matchId
-            }
-        })
+            where: { id: matchId }
+        });
 
         if (!partida) {
-            req.flash("error_msg", "Partida não encontrada")
-            return res.redirect('/predictions')
+            return res.status(404).json({
+                success: false,
+                message: "Partida não encontrada"
+            });
         }
 
         if (agora.getTime() >= new Date(partida.matchDate).getTime()) {
-            req.flash("error_msg", "Partida já iniciada, prediction indisponível")
-            return res.redirect('/predictions')
+            return res.status(403).json({
+                success: false,
+                message: "Partida já iniciada, palpite indisponível"
+            });
         }
 
         const prediction = await Prediction.findOne({
@@ -126,22 +145,28 @@ async function editarPalpite(req, res) {
                 matchId,
                 userId: user.id
             }
-        })
+        });
 
         if (!prediction) {
-            req.flash("error_msg", "Palpite não encontrado")
-            return res.redirect('/predictions')
+            return res.status(404).json({
+                success: false,
+                message: "Palpite não encontrado"
+            });
         }
 
-        await prediction.update(validation.data)
+        await prediction.update(validation.data);
 
-        req.flash("success_msg", "Atualizado com sucesso")
-        return res.redirect('/predictions')
+        return res.json({
+            success: true,
+            message: "Atualizado com sucesso"
+        });
 
     } catch (err) {
-        console.log(err)
-        req.flash("error_msg", "Ocorreu um erro")
-        return res.redirect('/predictions')
+        console.log(err);
+        return res.status(500).json({
+            success: false,
+            message: "Ocorreu um erro no servidor"
+        });
     }
 }
 async function mostrarMeusPalpites(req, res) {
@@ -354,7 +379,7 @@ async function excluirPalpite(req, res) {
     const id = req.params.id
 
     try{
-        const prediction = await Prediction.findAll({
+        const prediction = await Prediction.findOne({
             where: {
                 id: id
             }
@@ -363,11 +388,11 @@ async function excluirPalpite(req, res) {
             return req.redirect('/predictions')
         }
         await prediction.destroy()
-        req.flash("error_msg", "Excluído com sucesso")
+        req.flash("success_msg", "Excluído com sucesso")
         return res.redirect('/predictions')
     }
     catch(err){
-        req.flash("error_msg", "Ocorreu um erro")
+        req.flash("error_msg", "Ocorreu um erro", err)
         return res.redirect('/predictions')
     }
 

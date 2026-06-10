@@ -106,7 +106,7 @@
                 <span>{{formatDate match.matchDate}}</span>
             </div>
 
-            <form action="/predictions/{{match.id}}?_method=PATCH" method="post">
+            <form class="prediction-form" action="/predictions/{{match.id}}?_method=PATCH" method="post">
 
                 <div class="match-row">
 
@@ -147,7 +147,7 @@
                         <span>{{match.awayTeam.name}}</span>
 
                     </div>
-
+                    
                 </div>
 
                 <button class="btn-submit" type="submit">
@@ -155,7 +155,7 @@
                 </button>
 
             </form>
-
+        <div class="msg"></div>
         </div>
 
         {{/each}}
@@ -182,7 +182,7 @@
             <span>{{formatDate matchDate}}</span>
         </div>
 
-        <form action="/predictions/{{id}}" method="post">
+        <form class="prediction-form" action="/predictions/{{id}}" method="post">
 
             <input type="hidden" name="matchId" value="{{id}}">
 
@@ -230,15 +230,19 @@
 
             <div class="prediction-footer">
 
-                <span class="new-prediction-badge">
-                    Novo Palpite
-                </span>
+    <div class="left-footer">
+        <span class="new-prediction-badge">
+            Novo Palpite
+        </span>
+    </div>
 
-                <button class="btn-submit" type="submit">
-                    Enviar Palpite
-                </button>
+    <button class="btn-submit" type="submit">
+        Enviar Palpite
+    </button>
 
-            </div>
+</div>
+
+<div class="msg"></div>
 
         </form>
 
@@ -337,5 +341,6 @@
     </section>
 
     {{/if}}
-
+<script src="/js/palpite.js"></script>
 </div>
+

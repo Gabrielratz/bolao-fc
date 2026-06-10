@@ -199,12 +199,88 @@ body{
     font-weight:600;
 }
 
-.prediction-footer{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    margin-top:20px;
-    gap:10px;
+.prediction-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    gap: 10px;
+}
+
+.left-footer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Badge */
+.new-prediction-badge {
+    background: linear-gradient(135deg, #00c853, #64dd17);
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 10px;
+    border-radius: 999px;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+/* Botão */
+.btn-submit {
+    background: #1e88e5;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.btn-submit:hover {
+    background: #1565c0;
+    transform: translateY(-1px);
+}
+
+/* MSG base */
+.msg {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    display: none; /* você ativa via JS */
+    animation: fadeIn 0.25s ease;
+}
+
+/* sucesso */
+.msg.success {
+    display: block;
+    background: #e8f5e9;
+    color: #1b5e20;
+    border-left: 4px solid #2e7d32;
+}
+
+/* erro */
+.msg.error {
+    display: block;
+    background: #ffebee;
+    color: #b71c1c;
+    border-left: 4px solid #c62828;
+}
+
+/* loading */
+.msg.loading {
+    display: block;
+    background: #e3f2fd;
+    color: #0d47a1;
+    border-left: 4px solid #1976d2;
+}
+
+/* animação */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
 .navPredictions {
