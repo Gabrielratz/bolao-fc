@@ -56,13 +56,16 @@ async function exibirHome(req, res) {
         }
 
         } )
-    
+       console.log(new Date().toString())
+        console.log(Intl.DateTimeFormat().resolvedOptions().timeZone)
         return res.render('home', {users, matches})
     }
     catch(err){
         req.flash("error_msg", "Ocorreu um erro", err)
         return res.redirect('/login')
     }
+
+    
 }
 
 export default exibirHome

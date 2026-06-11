@@ -14,6 +14,8 @@ import controllerUser from "../controllers/User.js";
 import controllerAdmin from "../controllers/Admin.js";
 import { ensureRole } from "../middleware/passport.js";
 import controllerReset from "../controllers/AuthController.js";
+import transporter from '../services/EmailService.js'
+
 
 const routes = Router ();
 
@@ -111,7 +113,7 @@ routes.get('/reset-password/:token', controllerReset.resetPasswordPage )
 routes.post('/reset-password', controllerReset.resetPassword)
 
 
-import transporter from '../services/EmailService.js'
+
 
 
 

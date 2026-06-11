@@ -80,7 +80,10 @@ async function criarJogo(req, res) {
         return res.redirect('/jogos')
     }
 
+
     try{
+        console.log(req.body.matchDate)
+        console.log(validation.data.matchDate)
         const jogo = await Match.create({
             ...validation.data,
             worldCupId: worldCupId
@@ -88,6 +91,7 @@ async function criarJogo(req, res) {
 
         req.flash("success_msg", "Jogo criado com sucesso")
         return res.redirect('/jogos')
+        
     }
     catch(err){
         req.flash("error_msg", `Ocorreu um erro ${err}`)

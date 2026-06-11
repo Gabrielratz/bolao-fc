@@ -132,7 +132,9 @@ async function editarPalpite(req, res) {
                 message: "Partida não encontrada"
             });
         }
+  
 
+   
         if (agora.getTime() >= new Date(partida.matchDate).getTime()) {
             return res.status(403).json({
                 success: false,
@@ -284,6 +286,7 @@ const partidasEncerradas = await Match.findAll({
     raw: true,
     nest: true
 });
+
     
     return res.render('pages/predictions/meusPredicts', {
     predictionsPendentes,
