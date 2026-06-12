@@ -12,16 +12,19 @@ async function exibirHome(req, res) {
         })
 
 
-        const inicioDia = new Date()
-         inicioDia.setHours(0, 0, 0, 0)
+    const inicioDia = new Date()
+    inicioDia.setHours(0, 0, 0, 0)
+    inicioDia.setHours(inicioDia.getHours() +3)
 
-        const fimDia = new Date()
-         fimDia.setHours(23, 59, 59, 999)
+    const fimDia = new Date()
+    fimDia.setHours(23, 59, 59, 999)
+    fimDia.setHours(fimDia.getHours() +3)
+
 
         const matches = await Match.findAll({
         where: {
             matchDate: {
-                [Op.between]: [inicioDia-3, fimDia-3]
+                [Op.between]: [inicioDia, fimDia]
             }
         },
         include: [

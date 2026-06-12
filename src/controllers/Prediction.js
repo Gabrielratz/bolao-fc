@@ -347,6 +347,7 @@ async function todosPalpites(req, res) {
                 }],
             raw: true,
             nest: true,
+            order: [['id', 'ASC']]
         });
         const predictions = rows.map(row => ({
         ...row,
