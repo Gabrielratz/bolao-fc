@@ -7,7 +7,7 @@ import bcrypt from 'bcryptjs'
 //LOGIN
 function login(req, res, next) {
    if (req.isAuthenticated()) {
-    return res.redirect('/catalog')
+    return res.redirect('/home')
  }
   passport.authenticate("local", (err, user, info) => {
 
