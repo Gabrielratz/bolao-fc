@@ -21,7 +21,7 @@ async function exibirHome(req, res) {
         const matches = await Match.findAll({
         where: {
             matchDate: {
-                [Op.between]: [inicioDia, fimDia]
+                [Op.between]: [inicioDia-3, fimDia-3]
             }
         },
         include: [
@@ -56,8 +56,7 @@ async function exibirHome(req, res) {
         }
 
         } )
-       console.log(new Date().toString())
-        console.log(Intl.DateTimeFormat().resolvedOptions().timeZone)
+    
         return res.render('home', {users, matches})
     }
     catch(err){
