@@ -10,7 +10,6 @@ function calculatePoints(
     realHome,
     realAway
 ) {
-
     // 10 pontos - placar exato
     if (
         predictedHome === realHome &&
@@ -32,15 +31,16 @@ function calculatePoints(
         realDiff < 0 ? 'away' :
         'draw'
 
-    // 6 pontos - acertou vencedor e diferença de saldo
+    // 6 pontos - acertou vencedor e saldo (exceto empates)
     if (
         predictedWinner === realWinner &&
+        predictedWinner !== 'draw' &&
         predictedDiff === realDiff
     ) {
         return 6
     }
 
-    // 4 pontos - acertou apenas vencedor
+    // 4 pontos - acertou apenas o resultado
     if (predictedWinner === realWinner) {
         return 4
     }
