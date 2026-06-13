@@ -22,22 +22,30 @@
                 <div class="team-flag"> <img src="{{homeTeam.flag}}"></div>
                 <div class="team-name">{{homeTeam.name}}</div>
             </div>
-
+           
             <div class="score-center">
                 <span class="score">{{homeScore}}</span>
                 <span class="separator">x</span>
                 <span class="score">{{awayScore}}</span>
+
             </div>
+             
+           
 
             <div class="team">
                 <div class="team-flag"><img src="{{awayTeam.flag}}"></div>
                 <div class="team-name">{{awayTeam.name}}</div>
             </div>
 
+        {{#if (or (eq status 'Encerrado') (eq status 'Em andamento'))}}
+                <a href="/predictions_jogos/{{id}}" class="btn-points">
+                🏆 Ver Pontuações
+                </a>
+            {{/if}}
         </div>
 
        
-       
+      
             
         
 

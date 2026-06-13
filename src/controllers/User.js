@@ -79,6 +79,55 @@ async function deletarUser(req, res) {
       }
 }
 
-const controllerUser = {deletarUser, indexUser}
+async function atualizarNameTeam(req, res) {
+  const id = req.params.id
+  if(!id){
+    return res.redirect('/')
+  }
+  if(id != req.user.id){
+    return res.redirect('/')
+  }
+
+  const CreateSchema = z.object({
+    nameTeam: z.string().min(5)
+  })
+  const validation = CreateSchema.safeParse(req.body)
+  if(!validation.success){
+    req.flash("error_msg", "Preencha as informações corretamente")
+    return res.redirect(`/alterarnome/${id}`)
+  }
+
+  try{
+    const user = await User.findOne({
+      where: {
+        id: id
+      }
+    })
+    if(!user){
+      return res.redirect('/')
+    }
+
+    const existing = await User.findOne({
+      where: {
+        nameTeam: validation.data.nameTeam
+      }
+    })
+    if(existing && existing.id !== user.id){
+    req.flash("error_msg", "Nome de time já escolhido")
+    return res.redirect(`/alterarnome/${id}`)
+    }
+
+    await user.update({
+      ...validation.data
+    })
+    req.flash("success_msg", "Atualizado com sucesso")
+    return res.redirect('/home')
+  }
+  catch(err){ 
+    return res.redirect('/')
+  }
+}
+
+const controllerUser = {deletarUser, indexUser, atualizarNameTeam}
 export default controllerUser
 

@@ -6,7 +6,16 @@
 
 <div class="dashboard">
 
-    <h1>⚽ Central {{user.nameTeam}}</h1>
+    <div class="team-header">
+    <div class="team-info">
+        <span class="team-icon">⚽</span>
+        <h1>{{user.nameTeam}}</h1>
+    </div>
+
+    <a href="#" class="edit-team-btn" title="Editar nome do time">
+        ✏️
+    </a>
+</div>
 
     <section class="dashboard-grid">
 
@@ -59,39 +68,7 @@
                 
             </div>
 
-            <div class="card">
-                <h3>Últimos Palpites</h3>
-
-                {{#each ultimosPredictions}}
-
-                <div class="prediction-card">
-
-                    <div class="match-info">
-
-                        <div class="team">
-                            <img src="{{match.homeTeam.flag}}">
-                            <span>{{match.homeTeam.code}}</span>
-                        </div>
-
-                        <div class="score">
-                            {{match.homeScore}} x {{match.awayScore}}
-                        </div>
-
-                        <div class="team">
-                            <img src="{{match.awayTeam.flag}}">
-                            <span>{{match.awayTeam.code}}</span>
-                        </div>
-
-                    </div>
-
-                    <div class="points">
-                        +{{pointsEarned}} pts
-                    </div>
-
-                </div>
-
-                {{/each}}
-            </div>
+            
 
         </article>
 

@@ -16,6 +16,11 @@
                 <span>Participantes</span>
                 <strong>{{league.users.length}}</strong>
             </div>
+
+            <div class="info-card">
+                <span>Palpites</span>
+                <strong> <a href="/predictions_liga/{{league.code}}">🎯</a> </strong>
+            </div>
         </div>
     </div>
     {{#if isOwner}}
@@ -53,8 +58,15 @@
             <p>{{maiorErros.name}}</p>
         </div>
     </div>
-
+   
     </div>
+    <div class="predictions">
+    <a href="/predictions_liga/{{league.code}}" class="btn-predictions">
+        👥 Ver palpites dos participantes
+    </a>
+    </div>
+
+     
     <div class="ranking-card">
 
         <div class="ranking-header">

@@ -1,0 +1,85 @@
+<link rel="stylesheet" href="/css/predictionsUsers.css">
+
+
+
+<div class="predictions-container">
+<div class="prediction-header">
+    <h1>Palpites de {{match.homeTeam.name}} x {{match.awayTeam.name}} </h1>
+    
+</div>
+    <div class="card predictions-card">
+        
+
+        {{#if data.emAndamento.length}}
+        <h3>🔴 Partidas Ao Vivo</h3>
+            {{#each data.emAndamento}}
+            <div class="prediction-card live">
+
+                <div class="match-info">
+                    <div class="team">
+                        <img src="{{match.homeTeam.flag}}" alt="">
+                        <span>{{match.homeTeam.name}}</span>
+                    </div>
+
+                    <div class="score">
+                        {{homeScorePrediction}} x {{awayScorePrediction}}
+                    </div>
+
+                    <div class="team">
+                        <img src="{{match.awayTeam.flag}}" alt="">
+                        <span>{{match.awayTeam.name}}</span>
+                    </div>
+                    <div class="user">
+                <span>👤 {{user.name}}</span>
+                <span>🏆 {{user.nameTeam}}</span>
+                    </div>
+                </div>
+                    
+                <div class="live-badge">
+                    AO VIVO
+                </div>
+            </div>
+            {{/each}}
+        {{else}}
+            <div class="card predictions-card">
+        <h3>🏆 Palpites</h3>
+
+        {{#if data.encerradas.length}}
+            {{#each data.encerradas}}
+            <div class="prediction-card">
+
+                <div class="match-info">
+                    <div class="team">
+                        <img src="{{match.homeTeam.flag}}" alt="">
+                        <span>{{match.homeTeam.code}}</span>
+                    </div>
+
+                    <div class="score">
+                        {{homeScorePrediction}} x {{awayScorePrediction}}
+                    </div>
+
+                    <div class="team">
+                        <img src="{{match.awayTeam.flag}}" alt="">
+                        <span>{{match.awayTeam.code}}</span>
+                    </div>
+                    <div class="user">
+                <span>👤 {{user.name}}</span>
+                <span>🏆 {{user.nameTeam}}</span>
+                    </div>
+                </div>
+
+                <div class="points">
+                    +{{pointsEarned}} pts
+                </div>
+            </div>
+            {{/each}}
+        {{else}}
+            <p class="empty-message">Nenhum palpite concluído.</p>
+        {{/if}}
+    </div>
+
+    </div>
+        {{/if}}
+    </div>
+
+    

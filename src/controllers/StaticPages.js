@@ -134,7 +134,7 @@ for (const league of user.leagues) {
     return res.render('pages/user/home', {rankings, proximasPartidas, ultimosPredictions, cravadas, erros, acertos, global})
     }
     catch(err){
-        req.flash('error_msg', "Ocorreu um erro", err)
+        req.flash('error_msg', "Ocorreu um erro")
         return res.redirect('/')
     }
 }
@@ -246,6 +246,16 @@ async function rankingGeral(req, res) {
     }
 }
 
+async function editTeam(req, res) {
+    const user = req.user
 
-const controllerStaticPages = {homeUser, rankingGeral}
+    if(user){
+        return res.redirect('/login')
+    }
+
+    return res.render('pages/user/editarConta', {user})
+}
+
+
+const controllerStaticPages = {homeUser, rankingGeral, editTeam}
 export default controllerStaticPages

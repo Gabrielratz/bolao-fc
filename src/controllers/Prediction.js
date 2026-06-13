@@ -1,4 +1,4 @@
-import { Prediction, Match, User, Team} from "../database/index.js";
+import { Prediction, Match, User, Team,  League} from "../database/index.js";
 import {z} from 'zod';
 import { getPagination, getPagingData } from '../utils/pagination.js'
 import {Op} from 'sequelize'
@@ -402,6 +402,293 @@ async function excluirPalpite(req, res) {
 
 }
 
+async function exibirPalpites(req, res) {
+    const name = req.params.name
+    const { page = 1, limit = 15 } = req.query;
+    const {offset, limit: pageSize} = getPagination(page, limit)
 
-const controllerPrediction = {excluirPalpite, editarPalpite, mostrarMeusPalpites, criarPalpite, todosPalpites}
+    if(!name){
+        return res.redirect('/ranking')
+    }
+
+    try{
+    const user = await User.findOne({
+        where: {
+            name: name
+        },
+        attributes: ['name', 'nameTeam', 'id'],
+        raw: true,
+        nest: true
+    })
+    if(!user){
+        return res.redirect('/ranking')
+    }
+
+    const { count, rows } = await Prediction.findAndCountAll({
+    limit: parseInt(limit),
+    offset: parseInt(offset),
+    where: {
+        userId: user.id
+    },
+    include: [{
+        model: Match,
+        as: 'match',
+        where: {
+            status: {
+                [Op.or]: ['Em andamento', 'Encerrado']
+            }
+        },
+        include: [
+            {
+                model: Team,
+                as: 'homeTeam'
+            },
+            {
+                model: Team,
+                as: 'awayTeam'
+            }
+        ]
+    }],
+    order: [
+        [{ model: Match, as: 'match' }, 'matchDate', 'DESC']
+    ],
+    raw: true,
+    nest: true
+})
+
+const partidas = {
+    emAndamento: rows.filter(
+        prediction => prediction.match.status === 'Em andamento'
+    ),
+    encerradas: rows.filter(
+        prediction => prediction.match.status === 'Encerrado'
+    )
+}
+
+const pagination = getPagingData(count, rows, page, pageSize)
+return res.render('pages/predictions/Predictions',{
+    user,
+    filtros: req.query,
+    data: partidas,
+    metadados: {
+        totalItems: pagination.totalItems,
+        totalPages: pagination.totalPages,
+        currentPage: pagination.currentPage,
+        pageSize: pagination.pageSize
+    },
+    
+})
+
+
+}
+
+
+    catch(err){
+        req.flash("error_msg", "Ocorreu um erro", err)
+        return res.redirect('/ranking')
+    }
+}
+
+
+
+async function palpitesLiga(req, res) {
+    const code = req.params.code
+    const { page = 1, limit = 15 } = req.query;
+    const {offset, limit: pageSize} = getPagination(page, limit)
+
+    if(!code){
+        return res.redirect('/ligas')
+    }
+
+    try{
+    const liga = await League.findOne({
+        where: {
+            code: code
+        },
+        include: [{
+            model: User,
+            as: 'users',
+        }],
+        
+    })
+    if(!liga){
+        return res.redirect('/ranking')
+    }
+    const ligaPlain = liga.get({ plain: true })
+    const userIds = liga.users.map(user => user.id)
+
+    
+
+    const { count, rows } = await Prediction.findAndCountAll({
+    limit: parseInt(limit),
+    offset: parseInt(offset),
+    where: {
+        userId: {
+            [Op.in]: userIds
+        }
+    },
+    include: [{
+        model: Match,
+        as: 'match',
+        where: {
+            status: {
+                [Op.or]: ['Em andamento', 'Encerrado']
+            }
+        },
+        include: [
+            {
+                model: Team,
+                as: 'homeTeam'
+            },
+            {
+                model: Team,
+                as: 'awayTeam'
+            },
+            
+        ]
+        },
+        {
+            model: User,
+            as: 'user',
+
+        }    ],
+    order: [
+        [{ model: Match, as: 'match' }, 'matchDate', 'DESC']
+    ],
+    raw: true,
+    nest: true
+    })
+    const partidas = {
+    emAndamento: rows.filter(
+        prediction => prediction.match.status === 'Em andamento'
+    ),
+    encerradas: rows.filter(
+        prediction => prediction.match.status === 'Encerrado'
+    )
+}
+    const pagination = getPagingData(count, rows, page, pageSize)
+    
+    return res.render('pages/ligas/predictionLiga',{
+    liga: ligaPlain,
+    filtros: req.query,
+    data: partidas,
+    metadados: {
+        totalItems: pagination.totalItems,
+        totalPages: pagination.totalPages,
+        currentPage: pagination.currentPage,
+        pageSize: pagination.pageSize
+    },
+    
+})
+
+    
+
+
+    }
+    catch(err){
+        return res.redirect('/', console.log)
+    }
+}
+
+
+async function palpitesPartida(req, res) {
+    const id = req.params.id
+    const { page = 1, limit = 15 } = req.query;
+    const {offset, limit: pageSize} = getPagination(page, limit)
+
+    if(!id){
+        return res.redirect('/todosjogos')
+    }
+
+    try{
+    const match = await Match.findOne({
+        where: {
+            id: id
+        },
+         include: [
+            {
+                model: Team,
+                as: 'homeTeam'
+            },
+            {
+                model: Team,
+                as: 'awayTeam'
+            },
+            
+        ]
+    })
+
+    if(!match){
+        return res.redirect('/todosjogos')
+    }
+    const matchPlain = match.get({ plain: true })
+
+    const { count, rows } = await Prediction.findAndCountAll({
+    limit: parseInt(limit),
+    offset: parseInt(offset),
+    include: [{
+        model: Match,
+        as: 'match',
+        where: {
+            status: {
+                [Op.or]: ['Em andamento', 'Encerrado']
+            },
+            id: id
+        },
+        include: [
+            {
+                model: Team,
+                as: 'homeTeam'
+            },
+            {
+                model: Team,
+                as: 'awayTeam'
+            },
+            
+        ]
+        },
+        {
+            model: User,
+            as: 'user',
+
+        }],
+    order: [
+        [{ model: Match, as: 'match' }, 'matchDate', 'DESC']
+    ],
+    raw: true,
+    nest: true
+    })
+
+    const partidas = {
+    emAndamento: rows.filter(
+        prediction => prediction.match.status === 'Em andamento'
+    ),
+    encerradas: rows.filter(
+        prediction => prediction.match.status === 'Encerrado'
+    )
+    }
+    const pagination = getPagingData(count, rows, page, pageSize)
+    
+    return res.render('pages/jogos/predictionJogos',{
+    filtros: req.query,
+    match: matchPlain,
+    data: partidas,
+    metadados: {
+        totalItems: pagination.totalItems,
+        totalPages: pagination.totalPages,
+        currentPage: pagination.currentPage,
+        pageSize: pagination.pageSize
+    },
+    
+})
+
+        
+    }
+
+    catch(err){
+        return res.redirect('/', console.log(err))
+    }
+}
+
+const controllerPrediction = {excluirPalpite, editarPalpite, mostrarMeusPalpites, criarPalpite, todosPalpites, exibirPalpites, palpitesLiga, palpitesPartida}
 export default controllerPrediction

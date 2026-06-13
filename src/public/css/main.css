@@ -20,7 +20,9 @@ input::-webkit-inner-spin-button {
   margin: 0;
 }
 
-/* Remove as setas no Firefox */
-input[type=number] {
-  -moz-appearance: textfield;
+
+
+a{
+    text-decoration: none;
+    color: black;
 }

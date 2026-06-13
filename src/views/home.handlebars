@@ -48,10 +48,19 @@
         </div>
 
         {{#if (notNull homeScore)}}
+    <div>
     <div class="score">
     <span>{{homeScore}}</span>
     <strong>X</strong>
     <span>{{awayScore}}</span>
+
+   
+    </div>
+    <div class="match-points">
+    <a href="/predictions_jogos/{{id}}" class="btn-points">
+        🏆 Ver Pontuações
+    </a>
+    </div>
     </div>
     {{else}}
     <div class="score">

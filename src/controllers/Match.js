@@ -212,11 +212,14 @@ async function todosJogos(req, res) {
             raw: true,
             nest: true
         })
-
+        const stadium = await Stadium.findAll(
+            {raw: true, 
+            nest: true}
+        )
         const pagination = getPagingData(count, rows, page, pageSize)
         const filtros = req.query
-
-        return res.render('pages/jogos/todosJogos', {filtros, data: rows, metadados: {
+        
+        return res.render('pages/jogos/todosJogos', {filtros, data: rows, stadium, metadados: {
              totalItems: pagination.totalItems,
             totalPages: pagination.totalPages,
             currentPage: pagination.currentPage,
@@ -229,7 +232,7 @@ async function todosJogos(req, res) {
     }
 }
 
-async function editarJogo(params) {
+async function editarJogo(req, res) {
     const user = req.user 
     const id = req.params.id
 
@@ -243,8 +246,6 @@ async function editarJogo(params) {
     }
 
     const CreateSchema = z.object({
-        homeTeamId: z.coerce.number(),
-        awayTeamId: z.coerce.number(),
         stadiumId: z.coerce.number(),
         stage: z.string(),
         matchDate: z.coerce.date(),
@@ -263,11 +264,13 @@ async function editarJogo(params) {
             }
         })
         if(!jogo){
-            req.flash("error_msg", "Jogo inexistente")
+            req.flash("success_msg", "Jogo inexistente")
             return res.redirect('/jogo')
         }
-        await jogo.destroy()
-        req.flash("error_msg", "Excluído com sucesso")
+        await jogo.update({
+            ...validation.data
+        })
+        req.flash("error_msg", "Atualizado com sucesso")
         return res.redirect('/jogos')
     }
     catch(err){
@@ -478,7 +481,7 @@ async function todosJogosUser(req, res) {
     try{
         const {count, rows} = await Match.findAndCountAll({
             where,
-            order: [['matchDate', 'DESC']],
+            order: [['matchDate', 'ASC']],
             limit: limit,
             offset: parseInt(offset),
             include: [{

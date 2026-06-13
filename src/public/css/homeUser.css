@@ -273,3 +273,51 @@ body{
 }
 
 }
+
+.team-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(135deg, #08142f, #0d1f47);
+    padding: 15px 25px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(255,255,255,0.08);
+}
+
+.team-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.team-icon {
+    font-size: 1.8rem;
+}
+
+.team-header h1 {
+    margin: 0;
+    color: #ffc72c;
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.edit-team-btn {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    background: rgba(255, 199, 44, 0.15);
+    border: 1px solid rgba(255, 199, 44, 0.3);
+    color: #ffc72c;
+    border-radius: 50%;
+    transition: .3s;
+}
+
+.edit-team-btn:hover {
+    background: #ffc72c;
+    color: #08142f;
+    transform: rotate(15deg);
+}

@@ -376,3 +376,32 @@ body{
     background: #16a34a;
     box-shadow: 0 5px 15px rgba(34, 197, 94, 0.3);
 }
+
+
+.match-points{
+    display: flex;
+    justify-content: center;
+    margin-top: 8px;
+}
+
+.btn-points{
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 18px;
+    background: rgba(255, 193, 7, 0.12);
+    border: 1px solid rgba(255, 193, 7, 0.4);
+    border-radius: 30px;
+    color: #ffc107;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.25s ease;
+}
+
+.btn-points:hover{
+    background: #ffc107;
+    color: #0b1730;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 193, 7, 0.35);
+}

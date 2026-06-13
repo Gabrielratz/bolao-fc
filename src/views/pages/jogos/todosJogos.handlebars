@@ -1,5 +1,7 @@
 <link rel="stylesheet" href="/css/todosJogos.css">
+
 <title>Jogos</title>
+
 <div class="matches-container">
 
     <div class="page-header">
@@ -18,68 +20,173 @@
         <div class="match-scoreboard">
 
             <div class="team">
-                <div class="team-flag"> <img src="{{homeTeam.flag}}"></div>
-                <div class="team-name">{{homeTeam.name}}</div>
+                <div class="team-flag">
+                    <img src="{{homeTeam.flag}}" alt="{{homeTeam.name}}">
+                </div>
+                <div class="team-name">
+                    {{homeTeam.name}}
+                </div>
             </div>
 
             <div class="score-center">
                 <span class="score">{{homeScore}}</span>
-                <span class="separator">x</span>
+                <span class="separator">×</span>
                 <span class="score">{{awayScore}}</span>
             </div>
 
             <div class="team">
-                <div class="team-flag"><img src="{{awayTeam.flag}}"></div>
-                <div class="team-name">{{awayTeam.name}}</div>
+                <div class="team-flag">
+                    <img src="{{awayTeam.flag}}" alt="{{awayTeam.name}}">
+                </div>
+                <div class="team-name">
+                    {{awayTeam.name}}
+                </div>
             </div>
 
         </div>
 
-        <div class="update-section">
+        <div class="admin-actions">
 
-            
-            <div class="left"><h4>Atualizar Resultado</h4>
-            <form action="/jogo/{{id}}?_method=PATCH" method="post" class="update-form">
-            
-                <div class="score-input-group">
-                    <label>{{homeTeam.code}}</label>
-                    <input
-                        type="number"
-                        name="homeScore"
-                        min="0"
-                        value="{{homeScore}}"
-                    >
-                </div>
+            <div class="action-card">
+                <h4>Atualizar Resultado</h4>
 
-                <div class="score-input-group">
-                    <label>{{awayTeam.code}}</label>
-                    <input
-                        type="number"
-                        name="awayScore"
-                        min="0"
-                        value="{{awayScore}}"
-                    >
-                </div>
+                <form action="/jogo/{{id}}?_method=PATCH" method="post">
 
-                <button type="submit" class="btn-update">
-                    Salvar Resultado
-                </button>
+                    <div class="score-input-group">
+                        <label>{{homeTeam.code}}</label>
+                        <input
+                            type="number"
+                            name="homeScore"
+                            min="0"
+                            value="{{homeScore}}"
+                        >
+                    </div>
 
-            </form>
+                    <div class="score-input-group">
+                        <label>{{awayTeam.code}}</label>
+                        <input
+                            type="number"
+                            name="awayScore"
+                            min="0"
+                            value="{{awayScore}}"
+                        >
+                    </div>
+
+                    <button type="submit" class="btn-update">
+                        Salvar Resultado
+                    </button>
+
+                </form>
             </div>
-            <form action="/iniciarjogo/{{id}}?_method=PATCH" method="post" class="update-form">
-            <input type="text" name="status" id="status" value="Em andamento" hidden>
-            <button type="submit" class="btn-update">
-                    Partida iniciada
-                </button>
-            </form>
-        </div>
 
-        <form action="/jogo/{{id}}?_method=DELETE" method="post">
-            <button type="submit" class="btn-delete">
-                Excluir Jogo
-            </button>
-        </form>
+            <div class="action-card">
+                <h4>Editar Informações</h4>
+
+                <form action="/editarjogo/{{id}}?_method=PATCH" method="post">
+
+                    <label for="stadium{{id}}">
+                        Estádio
+                    </label>
+
+                    <select name="stadiumId" id="stadium{{id}}">
+                        {{#each ../stadium}}
+                            <option value="{{id}}">
+                                {{name}}
+                            </option>
+                        {{/each}}
+                    </select>
+                    <label for="stage">Fase: </label>
+                    <select name="stage" required>
+                    <option value="Fase de grupos">Fase de grupos</option>
+                    <option value="16 avos">16 avos</option>
+                    <option value="Oitavas">Oitavas</option>
+                    <option value="Quartas">Quartas</option>
+                    <option value="Semi">Semifinal</option>
+                    <option value="3 Lugar">Terceiro Lugar</option>
+                    <option value="Final">Final</option>
+                    </select>
+
+                    <label for="matchDate{{id}}">
+                        Data da partida
+                    </label>
+
+                    <input
+                        type="datetime-local"
+                        name="matchDate"
+                        id="matchDate{{id}}"
+                    >
+
+                    <button type="submit" class="btn-update">
+                        Atualizar Informações
+                    </button>
+
+                </form>
+            </div>
+
+            <div class="action-card">
+                <h4>Status da Partida</h4>
+
+                <form
+                    action="/iniciarjogo/{{id}}?_method=PATCH"
+                    method="post"
+                >
+
+                    <input
+                        type="hidden"
+                        name="status"
+                        value="Em andamento"
+                    >
+
+                    <button
+                        type="submit"
+                        class="btn-update"
+                    >
+                        Iniciar Partida
+                    </button>
+
+                </form>
+            </div>
+
+            <div class="action-card danger-card">
+
+                <h4>Excluir Partida</h4>
+
+                <form
+                    action="/jogo/{{id}}?_method=DELETE"
+                    method="post"
+                    onsubmit="return confirm('Tem certeza que deseja excluir este jogo?')"
+                >
+
+                    <div class="form-check">
+
+                        <input
+                            class="form-check-input"
+                            type="checkbox"
+                            id="confirmDelete{{id}}"
+                            required
+                        >
+
+                        <label
+                            class="form-check-label"
+                            for="confirmDelete{{id}}"
+                        >
+                            Confirmo que desejo excluir este jogo
+                        </label>
+
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="btn-delete"
+                    >
+                        Excluir Jogo
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
 
     </div>
 

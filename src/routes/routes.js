@@ -80,6 +80,7 @@ routes.delete('/expulsar/:userId/:leagueId', controllerLeagueMember.expulsarLiga
 
 //PARTIDAS
 routes.get('/jogo/:year',ensureRole("admin"), controllerMatch.pagCriarJogo)
+routes.patch('/editarjogo/:id', ensureRole("admin"), controllerMatch.editarJogo)
 routes.post('/jogo/:id',ensureRole("admin"), controllerMatch.criarJogo)
 routes.get('/jogos', ensureRole("admin"),controllerMatch.todosJogos)
 routes.patch('/jogo/:id',ensureRole("admin"), controllerMatch.atualizarPlacar)
@@ -94,11 +95,16 @@ routes.post('/predictions/:id', controllerPrediction.criarPalpite)
 routes.patch('/predictions/:id', controllerPrediction.editarPalpite)
 routes.get('/todospredictions',ensureRole("admin"), controllerPrediction.todosPalpites)
 routes.delete('/prediction/:id', ensureRole("admin"),controllerPrediction.excluirPalpite)
+routes.get('/predictions/:name', controllerPrediction.exibirPalpites)
+routes.get('/predictions_liga/:code', controllerPrediction.palpitesLiga)
+routes.get('/predictions_jogos/:id', controllerPrediction.palpitesPartida)
 
 
 //USER
 routes.get('/home', controllerStaticPages.homeUser)
 routes.get('/ranking', controllerStaticPages.rankingGeral)
+routes.patch('/alterarnome/:id', controllerUser.atualizarNameTeam)
+
 
 //ADMIN 
 routes.get('/users', controllerUser.indexUser)
