@@ -14,11 +14,11 @@ async function exibirHome(req, res) {
 
     const inicioDia = new Date()
     inicioDia.setHours(0, 0, 0, 0)
-    inicioDia.setHours(inicioDia.getHours() +3)
+    inicioDia.setHours(inicioDia.getHours())
 
     const fimDia = new Date()
     fimDia.setHours(23, 59, 59, 999)
-    fimDia.setHours(fimDia.getHours() +3)
+    fimDia.setHours(fimDia.getHours())
 
 
         const matches = await Match.findAll({
