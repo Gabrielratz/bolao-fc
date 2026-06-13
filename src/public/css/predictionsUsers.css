@@ -172,3 +172,13 @@
     color: #495057;
 }
 
+@media (max-width: 840px){
+    .prediction-card{
+        flex-direction: column;
+    }
+    .match-info{
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+    }
+}
