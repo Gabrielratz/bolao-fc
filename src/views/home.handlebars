@@ -46,27 +46,28 @@
             <img src="{{homeTeam.flag}}" alt="{{homeTeam.name}}">
             <span>{{homeTeam.name}}</span>
         </div>
+        
+<div class="score-container">
 
-        {{#if (notNull homeScore)}}
-    <div>
-    <div class="score">
-    <span>{{homeScore}}</span>
-    <strong>X</strong>
-    <span>{{awayScore}}</span>
-
-   
-    </div>
-    <div class="match-points">
-    <a href="/predictions_jogos/{{id}}" class="btn-points">
-        🏆 Ver Pontuações
-    </a>
-    </div>
-    </div>
+    {{#if (notNull homeScore)}}
+        <div class="score">
+            <span>{{homeScore}}</span>
+            <strong>X</strong>
+            <span>{{awayScore}}</span>
+        </div>
     {{else}}
-    <div class="score">
-    <span class="versus">VS</span>
-    </div>
+        <div class="score">
+            <span class="versus">VS</span>
+        </div>
     {{/if}}
+
+    {{#if (or (eq status 'Encerrado') (eq status 'Em andamento'))}}
+        <a href="/predictions_jogos/{{id}}" class="btn-points">
+            🏆 Ver Palpites
+        </a>
+    {{/if}}
+
+</div>
 
         <div class="team away-team">
             <span>{{awayTeam.name}}</span>
@@ -76,6 +77,7 @@
     </div>
 
 </div>
+
 {{/each}}
 
         {{else}}

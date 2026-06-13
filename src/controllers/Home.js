@@ -59,7 +59,7 @@ async function exibirHome(req, res) {
         }
 
         } )
-    
+        
         return res.render('home', {users, matches})
     }
     catch(err){
