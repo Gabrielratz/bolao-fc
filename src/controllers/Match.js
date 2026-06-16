@@ -60,6 +60,11 @@ async function criarJogo(req, res) {
         req.flash("error_msg", "Não tem autorização para mudar")
         res.redirect('/jogos')
     }
+    console.log('BODY:', req.body)
+    console.log('DATA RECEBIDA:', req.body.matchDate)
+    const dataTeste = new Date(req.body.matchDate)
+    console.log('DATE:', dataTeste)
+    console.log('ISO:', dataTeste.toISOString())
 
     const CreateSchema = z.object({
         homeTeamId: z.coerce.number(),
@@ -79,7 +84,7 @@ async function criarJogo(req, res) {
         req.flash("error_msg", "Não criar jogos do mesmo time")
         return res.redirect('/jogos')
     }
-
+    console.log(validation.data.matchDate)
 
     try{
         console.log(req.body.matchDate)
@@ -270,7 +275,7 @@ async function editarJogo(req, res) {
         await jogo.update({
             ...validation.data
         })
-        req.flash("error_msg", "Atualizado com sucesso")
+        req.flash("success_msg", "Atualizado com sucesso")
         return res.redirect('/jogos')
     }
     catch(err){
