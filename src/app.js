@@ -1,3 +1,4 @@
+process.env.TZ = 'America/Sao_Paulo'
 import express from "express";
 import routes from "./routes/routes.js";
 import { engine } from 'express-handlebars';
