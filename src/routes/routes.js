@@ -73,10 +73,12 @@ routes.patch('/editarliga/:code', controllerLeague.editarLiga)
 routes.delete('/liga/:code', controllerLeague.deletarLiga)
 
 
+
 //MEMBER LIGA
 routes.post('/entrarliga/:id', controllerLeagueMember.entrarLiga)
 routes.delete('/sairliga/:id', controllerLeagueMember.sairLiga)
 routes.delete('/expulsar/:userId/:leagueId', controllerLeagueMember.expulsarLiga)
+routes.patch('/alterarpontos/:userId/:leagueId', controllerLeagueMember.addPontos)
 
 //PARTIDAS
 routes.get('/jogo/:year',ensureRole("admin"), controllerMatch.pagCriarJogo)

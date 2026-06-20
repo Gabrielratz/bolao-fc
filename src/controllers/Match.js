@@ -60,11 +60,7 @@ async function criarJogo(req, res) {
         req.flash("error_msg", "Não tem autorização para mudar")
         res.redirect('/jogos')
     }
-    console.log('BODY:', req.body)
-    console.log('DATA RECEBIDA:', req.body.matchDate)
-    const dataTeste = new Date(req.body.matchDate)
-    console.log('DATE:', dataTeste)
-    console.log('ISO:', dataTeste.toISOString())
+    
 
     const CreateSchema = z.object({
         homeTeamId: z.coerce.number(),
@@ -87,19 +83,18 @@ async function criarJogo(req, res) {
     console.log(validation.data.matchDate)
 
     try{
-        console.log(req.body.matchDate)
-        console.log(validation.data.matchDate)
+        
         const jogo = await Match.create({
             ...validation.data,
             worldCupId: worldCupId
         })
 
         req.flash("success_msg", "Jogo criado com sucesso")
-        return res.redirect('/jogos')
+        return res.redirect(req.headers.referer || '/jogos')
         
     }
     catch(err){
-        req.flash("error_msg", `Ocorreu um erro ${err}`)
+        req.flash("error_msg", `Ocorreu um erro`, err)
         return res.redirect('/jogos')
     }
 }
@@ -205,6 +200,7 @@ async function todosJogos(req, res) {
         const {count, rows} = await Match.findAndCountAll({
             where,
             limit: limit,
+            order: [['matchDate', 'ASC']],
             offset: parseInt(offset),
             include: [{
                 model: Team,
@@ -215,7 +211,8 @@ async function todosJogos(req, res) {
                 as: 'awayTeam'
                 }],
             raw: true,
-            nest: true
+            nest: true,
+            
         })
         const stadium = await Stadium.findAll(
             {raw: true, 
@@ -418,7 +415,8 @@ async function pagCriarJogo(req, res) {
         })
         const time = await Team.findAll({
             nest: true,
-            raw: true
+            raw: true,
+            order: [['name', 'DESC']]
         })
         return res.render('pages/jogos/criarJogo', {time, copa: copa.get({plain: true})}
     )

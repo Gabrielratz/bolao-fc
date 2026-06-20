@@ -94,7 +94,7 @@ async function sairLiga(req, res) {
         }
 
         await existing.destroy()
-        req.flash("error_msg", "Você saiu da liga")
+        req.flash("success_msg", "Você saiu da liga")
         return res.redirect('/ligas')
     }
     catch(err){
@@ -144,5 +144,55 @@ async function expulsarLiga(req, res) {
     }
 }
 
-const controllerLeagueMember = {sairLiga, entrarLiga, expulsarLiga}
+async function addPontos(req, res) {
+    const member = req.params.userId
+    const liga = req.params.leagueId
+    const pontos = Number(req.body.pontos)
+
+    if (!member || !liga || isNaN(pontos)) {
+        return res.redirect('/ligas')
+    }
+
+    try {
+        const league = await League.findByPk(liga)
+
+        if (!league) {
+            return res.redirect('/ligas')
+        }
+
+        const league_member = await LeagueMember.findOne({
+            where: {
+                leagueId: liga,
+                userId: member
+            }
+        })
+
+        if (!league_member) {
+            return res.redirect('/ligas')
+        }
+
+       await LeagueMember.increment(
+        { totalPoints: pontos },
+        {
+        where: {
+            leagueId: liga,
+            userId: member
+        }
+        }
+    )
+
+        await league_member.save()
+
+        req.flash("success_msg", "Pontos alterados com sucesso")
+        return res.redirect(`/liga/${league.code}`)
+
+    } catch (err) {
+        console.log(err)
+
+        req.flash("error_msg", "Ocorreu um erro")
+        return res.redirect('/ligas')
+    }
+}
+
+const controllerLeagueMember = {sairLiga, entrarLiga, expulsarLiga, addPontos}
 export default controllerLeagueMember

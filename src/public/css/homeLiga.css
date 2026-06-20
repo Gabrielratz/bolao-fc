@@ -337,3 +337,59 @@ body {
     transform: translateY(-2px);
     box-shadow: 0 4px 15px rgba(0,0,0,.08);
 }
+
+
+.admin-points {
+    margin: -2px 0 15px 0;
+    padding: 12px 18px;
+
+    background: #f8fafc;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+}
+
+.admin-points form {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.admin-points input {
+    flex: 1;
+    max-width: 250px;
+
+    padding: 10px 12px;
+
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+
+    font-size: .95rem;
+    outline: none;
+
+    transition: .2s;
+}
+
+.admin-points input:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 3px rgba(13,110,253,.15);
+}
+
+.admin-points button {
+    padding: 10px 18px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: #0d6efd;
+    color: white;
+
+    font-weight: 600;
+    cursor: pointer;
+
+    transition: .2s;
+}
+
+.admin-points button:hover {
+    background: #0b5ed7;
+    transform: translateY(-1px);
+}

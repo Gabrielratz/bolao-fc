@@ -73,7 +73,7 @@
 
             {{#each league.users}}
 
-            <div class="ranking-item">
+            <a href="/predictions/{{name}}" class="ranking-item">
 
                 <div class="position">
                     #{{sum @index 1}}
@@ -89,7 +89,24 @@
                     <span>pts</span>
                 </div>
 
+            </a>
+
+            {{#if ../isOwner}}
+            <div class="admin-points">
+            <form action="/alterarpontos/{{id}}/{{../league.id}}?_method=PATCH" method="post">
+                <input
+                type="number"
+                name="pontos"
+                placeholder="Adicionar ou remover pontos"
+                required
+                >
+
+                <button type="submit">
+                Salvar
+                </button>
+            </form>
             </div>
+            {{/if}}
 
             {{/each}}
 
