@@ -20,7 +20,7 @@ const LeagueMember = sequelize.define('leagueMembers', {
         allowNull: false
     },
     totalPoints: {
-        type: Sequelize.INTEGER,
+        type: Sequelize.DECIMAL(10,2),
         defaultValue: 0
     }
 })
