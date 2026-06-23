@@ -303,6 +303,9 @@ body {
         align-items: center;
         flex-direction: column;
     }
+    .stat-card{
+        width: 100%;
+    }
 
 }
 

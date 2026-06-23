@@ -11,6 +11,7 @@ import passport from "passport"
 import "./config/passport.js"  
 import helpers from "./helpers/index.js";
 import methodOverride from "method-override"
+import './services/atualizacao.js'
 
 
 
