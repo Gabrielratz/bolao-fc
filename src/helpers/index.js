@@ -7,6 +7,7 @@ import { formatDate } from './visual/formatDate.js'
 import { increment, decrement, gt, lt } from './logic/pagination.js';
 import { queryString } from './logic/queryString.js'
 import or from './logic/or.js'
+import { hasExtraTime, hasPenalties, exists } from './visual/hasExtra.js'
 
-const helpers = {sum, flagOrDefault, eq, or , notNull, initial, formatDate, increment, decrement, gt, lt, queryString}
+const helpers = {sum, flagOrDefault, eq, or , notNull, initial, formatDate, increment, decrement, gt, lt, queryString, hasExtraTime, hasPenalties, exists}
 export default helpers

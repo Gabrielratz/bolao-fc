@@ -1,6 +1,7 @@
 import {User} from '../database/index.js'
 import {Op} from 'sequelize'
 import { getPagination, getPagingData } from '../utils/pagination.js'
+import {z} from 'zod'
 
 async function indexUser(req, res) {
     //OFFSET e LIMITE
@@ -89,12 +90,12 @@ async function atualizarNameTeam(req, res) {
   }
 
   const CreateSchema = z.object({
-    nameTeam: z.string().min(5)
+    nameTeam: z.string().min(5).max(15)
   })
   const validation = CreateSchema.safeParse(req.body)
   if(!validation.success){
-    req.flash("error_msg", "Preencha as informações corretamente")
-    return res.redirect(`/alterarnome/${id}`)
+    req.flash("error_msg", "Máximo 15 Caracteres")
+    return res.redirect(`/home`)
   }
 
   try{
@@ -114,7 +115,7 @@ async function atualizarNameTeam(req, res) {
     })
     if(existing && existing.id !== user.id){
     req.flash("error_msg", "Nome de time já escolhido")
-    return res.redirect(`/alterarnome/${id}`)
+    return res.redirect(`/home`)
     }
 
     await user.update({

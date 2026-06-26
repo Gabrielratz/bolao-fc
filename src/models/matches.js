@@ -43,6 +43,22 @@ const Match = sequelize.define('matches', {
         type: Sequelize.STRING,
         allowNull: false,
         defaultValue: "Não começou"
+    },
+     homeScorePos: {
+        type: Sequelize.INTEGER,
+        allowNull: true
+    },
+    awayScorePos: {
+        type: Sequelize.INTEGER,
+        allowNull: true
+    },
+     homeScorePen: {
+        type: Sequelize.INTEGER,
+        allowNull: true
+    },
+    awayScorePen: {
+        type: Sequelize.INTEGER,
+        allowNull: true
     }
 })
 

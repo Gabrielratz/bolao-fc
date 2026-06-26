@@ -320,4 +320,77 @@ body{
     background: #ffc72c;
     color: #08142f;
     transform: rotate(15deg);
+    cursor: pointer;
+}
+
+.ocultForm {
+    display: none;
+}
+
+.ocultForm.show {
+    display: block;
+}
+
+/* FORM ABAIXO */
+.edit-form {
+    margin-top: 12px;
+    background: linear-gradient(135deg, #0b1b3a, #0a2552);
+    padding: 18px;
+    border-radius: 14px;
+
+    display: none;
+    gap: 10px;
+
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    border: 1px solid rgba(255,255,255,0.06);
+
+    animation: fadeIn 0.2s ease;
+}
+
+/* quando abre */
+.edit-form.show {
+    display: flex;
+}
+
+/* INPUT */
+.edit-form input {
+    flex: 1;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.1);
+    background: rgba(255,255,255,0.05);
+    color: #fff;
+    outline: none;
+}
+
+.edit-form input::placeholder {
+    color: rgba(255,255,255,0.4);
+}
+
+/* BOTÃO SALVAR */
+.edit-form button {
+    padding: 10px 14px;
+    border: none;
+    border-radius: 10px;
+    background: #3b82f6;
+    color: white;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.edit-form button:hover {
+    background: #2563eb;
+}
+
+/* ANIMAÇÃO */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }

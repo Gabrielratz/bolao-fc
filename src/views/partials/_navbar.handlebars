@@ -8,19 +8,19 @@
         </a>
 
         <ul class="nav-links">
-            {{#if user}}
+            {{#if currentUser}}
             <li><a href="home">Home</a> </li>
             {{/if}}
             <li><a href="/todosjogos">Jogos</a></li>
             <li><a href="/ranking">Ranking</a></li>
             <li><a href="/predictions">Palpites</a></li>
             <li><a href="/ligas">Ligas</a></li>
-            {{#if (eq user.role "admin")}}
+            {{#if (eq currentUser.role "admin")}}
             <li><a href="/admin">Admin</a></li>
             {{/if}}
             
         </ul>
-        {{#if user}}
+        {{#if currentUser}}
         <a href="/logout" class="btn-login">
             Logout
         </a>

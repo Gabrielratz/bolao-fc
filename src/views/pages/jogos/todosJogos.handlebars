@@ -71,7 +71,38 @@
                             value="{{awayScore}}"
                         >
                     </div>
+                     <div class="score-input-group">
+                        <label>{{homeTeam.code}}- Pós prorrogação</label>
+                        <input
+                            type="number"
+                            name="homeScorePos"
+                            
+                        >
+                    </div>
 
+                    <div class="score-input-group">
+                        <label>{{awayTeam.code}}- Pós prorrogação</label>
+                        <input
+                            type="number"
+                            name="awayScorePos"
+                           
+                        >
+                    </div>
+                    <div class="score-input-group">
+                        <label>{{homeTeam.code}}- Penaltis</label>
+                        <input
+                            type="number"
+                            name="homeScorePen"
+                        >
+                    </div>
+
+                    <div class="score-input-group">
+                        <label>{{awayTeam.code}}- Penaltis</label>
+                        <input
+                            type="number"
+                            name="awayScorePos"
+                        >
+                    </div>
                     <button type="submit" class="btn-update">
                         Salvar Resultado
                     </button>

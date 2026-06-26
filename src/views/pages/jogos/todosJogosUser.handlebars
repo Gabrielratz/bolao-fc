@@ -24,10 +24,51 @@
             </div>
            
             <div class="score-center">
-                <span class="score">{{homeScore}}</span>
-                <span class="separator">x</span>
-                <span class="score">{{awayScore}}</span>
+                {{#if (notNull homeScore)}}
 
+        {{!-- Terminou nos pênaltis --}}
+        {{#if (notNull homeScorePen)}}
+
+            <div class="score">
+                <span>{{homeScorePos}}</span>
+                <strong>X</strong>
+                <span>{{awayScorePos}}</span>
+            </div>
+            <small>Pós Pro</small>
+
+            <div class="score">
+                <span>{{homeScorePen}}</span>
+                <strong>X</strong>
+                <span>{{awayScorePen}}</span>
+            </div>
+            <small>Pênaltis</small>
+
+        {{!-- Terminou na prorrogação --}}
+        {{else if (notNull homeScorePos)}}
+
+            <div class="score">
+                <span>{{homeScorePos}}</span>
+                <strong>X</strong>
+                <span>{{awayScorePos}}</span>
+            </div>
+            <small>Pós Pro</small>
+
+        {{!-- Terminou nos 90 minutos --}}
+        {{else}}
+
+            <div class="score">
+                <span>{{homeScore}}</span>
+                <strong>x</strong>
+                <span>{{awayScore}}</span>
+            </div>
+
+        {{/if}}
+
+    {{else}}
+        <div class="score">
+            <span class="versus">VS</span>
+        </div>
+    {{/if}}
             </div>
              
            

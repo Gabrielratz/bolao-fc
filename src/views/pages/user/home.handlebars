@@ -1,5 +1,5 @@
 <head>
-    <title>Central {{user.nameTeam}} </title>
+    <title>Central {{currentUser.nameTeam}} </title>
 </head>
 <link rel="stylesheet" href="/css/homeUser.css">
 
@@ -9,13 +9,30 @@
     <div class="team-header">
     <div class="team-info">
         <span class="team-icon">⚽</span>
-        <h1>{{user.nameTeam}}</h1>
+        <h1>{{currentUser.nameTeam}}</h1>
     </div>
+    
 
-    <a href="#" class="edit-team-btn" title="Editar nome do time">
+    <button type="button" id="editTeamBtn" class="edit-team-btn" title="Editar nome do time">
         ✏️
-    </a>
+    </button>
+    
 </div>
+
+<form action="/alterarnome/{{currentUser.id}}?_method=PATCH"
+      method="post"
+      class="edit-form"
+      id="editTeamForm">
+
+    <input type="text"
+           name="nameTeam"
+           placeholder="Altere o nome do seu time"
+           required>
+
+    <button type="submit">
+        ✏️ Salvar
+    </button>
+</form>
 
     <section class="dashboard-grid">
 
@@ -138,3 +155,5 @@
     </section>
 
 </div>
+
+<script src="/js/aparecerForm.js"></script>

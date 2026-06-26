@@ -284,7 +284,23 @@ async function editarJogo(req, res) {
 async function atualizarPlacar(req, res) {
     const CreateSchema = z.object({
         homeScore: z.coerce.number(),
-        awayScore: z.coerce.number()
+        awayScore: z.coerce.number(),
+        homeScorePos: z.preprocess(
+            value => value === "" ? undefined : value,
+            z.coerce.number().optional()
+        ),
+        awayScorePos:  z.preprocess(
+            value => value === "" ? undefined : value,
+            z.coerce.number().optional()
+        ),
+        homeScorePen:  z.preprocess(
+            value => value === "" ? undefined : value,
+            z.coerce.number().optional()
+        ),
+        awayScorePen: z.preprocess(
+            value => value === "" ? undefined : value,
+            z.coerce.number().optional()
+        ),
     })
     const validation = CreateSchema.safeParse(req.body)
     if(!validation.success){
