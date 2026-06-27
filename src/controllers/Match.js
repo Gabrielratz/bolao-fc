@@ -282,28 +282,39 @@ async function editarJogo(req, res) {
 }
 
 async function atualizarPlacar(req, res) {
+    const emptyToUndefined = (v) => {
+    if (v === "" || v === null || v === undefined) return undefined;
+    const n = Number(v);
+    return Number.isNaN(n) ? undefined : n;
+    };
+
     const CreateSchema = z.object({
         homeScore: z.coerce.number(),
         awayScore: z.coerce.number(),
         homeScorePos: z.preprocess(
-            value => value === "" ? undefined : value,
-            z.coerce.number().optional()
+         emptyToUndefined,
+        z.coerce.number().optional()
         ),
-        awayScorePos:  z.preprocess(
-            value => value === "" ? undefined : value,
-            z.coerce.number().optional()
+
+        awayScorePos: z.preprocess(
+         emptyToUndefined,
+         z.coerce.number().optional()
         ),
-        homeScorePen:  z.preprocess(
-            value => value === "" ? undefined : value,
-            z.coerce.number().optional()
+
+        homeScorePen: z.preprocess(
+         emptyToUndefined,
+        z.coerce.number().optional()
         ),
+
         awayScorePen: z.preprocess(
-            value => value === "" ? undefined : value,
-            z.coerce.number().optional()
+         emptyToUndefined,
+         z.coerce.number().optional()
         ),
     })
     const validation = CreateSchema.safeParse(req.body)
     if(!validation.success){
+        console.log(validation.error.format());
+        console.log(validation.error.issues);
         req.flash("error_msg", "Preencha corretamente")
         return res.redirect('/jogos')
     }
